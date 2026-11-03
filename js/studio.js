@@ -3,7 +3,7 @@
 // focused view) turns it; day / evening switches the light. The result goes to Instagram as a message.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { build, STYLES, FLOORS, FEATURES, LAMPS } from './room.js?v=1';
+import { build, STYLES, FLOORS, FEATURES, LAMPS } from './room.js?v=2';
 
 const form = document.getElementById('des-form');
 const view = document.getElementById('view');
