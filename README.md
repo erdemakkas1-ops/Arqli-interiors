@@ -12,20 +12,23 @@ Preview locally: `python3 -m http.server 5540` in this folder, then http://local
 
 ## The film (`js/film.js`)
 
-A cutaway living room built in code (`js/room.js`, three.js r180 from `js/vendor/`), like the
-isometric cutaways in their own posts. Film seconds 0–12:
+Four Gemini frames of one living room from one camera (`img/film/`, 1024 × 572), scrubbed over
+film seconds 0–12. Prompts and the edit chain are in `GEMINI.md`; the originals sit in `gemini/`
+(kept out of git) and `python3 tools/keyframes.py` writes `img/film/` and `img/og.jpg`.
 
-1. **Plan** — outlines plot in on a slate board with a 50 cm grid and gold dimension lines.
-2. **Doku** — walls, oak floor and built-ins take their materials; the board turns to daylight.
-3. **Mobilya** — rug, sofa, travertine table, chair, side table, plant and the ring light settle in.
-4. **Işık** — the sun goes down; the arched niche, the shelves and the ring light glow at 2700 K.
+1. **Plan** (`1-plan`) — the architect's sketch of the room.
+2. **Doku** (`2-doku`) — wipes in from left to right behind a warm line: finished walls, niche, bookcase, samples.
+3. **Mobilya** (`3-gunduz`) — fades in: the furnished room by day.
+4. **Işık** (`4-aksam`) — fades in: evening, LEDs and the ring light on; closing call to action.
 
-- `html.live-film` is set by the inline script in `<head>`. Without it (reduced motion, `?still`)
-  or without WebGL2, the film shows `img/film-poster.webp` with the chapters as text.
-- Tags use `data-at` (a part name from `room.js`) or `data-dim`, and `data-from`/`data-to` in film
-  seconds; `data-mob="0"` hides a tag on phones. The camera path is `keys` in `film.js`.
-- `?capture` turns off easing; `__film.seek(t)` jumps to a film second. The poster and `img/og.jpg`
-  are captures at t = 11.3 with the UI hidden.
+- `html.live-film` is set by the inline script in `<head>`. Without it (reduced motion, no JS,
+  `?still`) the film is the evening frame with the chapters as text.
+- Tags use `data-p` (a point on the 16:9 frame as fractions) and `data-from`/`data-to` in film
+  seconds; `data-mob="0"` hides a tag on phones. Phones crop the same frames (object-position 52 %);
+  9:16 versions from Gemini would frame them better.
+- `__film.seek(t)` in the console jumps to a film second.
+- The 3D room (`js/room.js`, three.js) now lives only in **Mekânını tasarla**;
+  `img/film-poster.webp` is its still before WebGL is ready.
 
 ## Other sections
 

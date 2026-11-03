@@ -29,11 +29,9 @@
   }
 }
 </script>
-<link rel="modulepreload" href="js/vendor/three.module.min.js">
-<link rel="modulepreload" href="js/vendor/three.core.min.js">
-<link rel="modulepreload" href="js/room.js?v=1">
+<link rel="preload" href="img/film/1-plan.webp" as="image" fetchpriority="high">
 <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -84,61 +82,67 @@
 
 <main>
   <!-- ===== film: a room drawn, finished, furnished and lit as the page scrolls ===== -->
-  <section class="film" id="film" aria-label="Bir salonun plandan akşam ışığına hikâyesi">
+  <section class="film" id="film" aria-label="Bir salonun eskizden akşam ışığına hikâyesi">
     <div class="stage">
-      <img class="poster" src="img/film-poster.webp" width="1600" height="900" alt="Arqli tasarımı bir salonun kesit görünümü: kemerli LED nişli duvar, nişli raf, kanepe, traverten sehpa ve halka avize, akşam ışığında">
-      <canvas id="film3d" aria-hidden="true"></canvas>
+      <div class="frames">
+        <img class="fr fr-1" src="img/film/1-plan.webp" width="1024" height="572" alt="" fetchpriority="high">
+        <img class="fr fr-2" src="img/film/2-doku.webp" width="1024" height="572" alt="">
+        <img class="fr fr-3" src="img/film/3-gunduz.webp" width="1024" height="572" alt="">
+        <img class="fr fr-4" src="img/film/4-aksam.webp" width="1024" height="572" alt="Akşam ışığında salon: LED'li kemerli niş, ışıklı ceviz kitaplık, bouclé kanepe, traverten sehpa, zeytin yeşili berjer ve halka avize">
+        <i class="seam"></i>
+      </div>
       <div class="scrim"></div>
+      <div class="scrim scrim-intro"></div>
 
       <div class="intro wrap">
         <p class="eyebrow">Arqli Interiors · İç mimarlık stüdyosu</p>
         <h1>Bir çizgiyle başlar, <em>bir yaşam olur.</em></h1>
         <p>Konut, ofis ve kafeler için konsept, 3D görselleştirme ve uygulama projesi. Mekânı önce kâğıtta kurar, sonra ışığıyla birlikte teslim ederiz.</p>
-        <div class="hint"><i></i>Kaydırın: boş bir plandan akşam ışığına</div>
+        <div class="hint"><i></i>Kaydırın: eskizden akşam ışığına</div>
       </div>
 
       <ol class="chapters">
-        <li class="chap wrap" data-from="0.5" data-to="2.9">
+        <li class="chap wrap" data-from="0.4" data-to="2.3">
           <span class="num">01 / 04 · Plan</span>
           <h2>Önce <em>çizgi.</em></h2>
-          <p>Ölçü alınır, yerleşim çizilir. Her niş, her raf ve her ışık noktası daha ilk planda yerini bulur.</p>
+          <p>Ölçü alınır, yerleşim çizilir. Her niş, her raf ve her ışık noktası daha ilk eskizde yerini bulur.</p>
         </li>
-        <li class="chap wrap" data-from="3.2" data-to="5.5">
+        <li class="chap wrap" data-from="3.9" data-to="5.3">
           <span class="num">02 / 04 · Doku</span>
           <h2>Sonra <em>doku.</em></h2>
-          <p>Kireç sıva, meşe ve traverten. Malzemeyi mekânın kendi ışığına göre, numuneyle seçeriz.</p>
+          <p>Kireç sıva, ceviz, zeytin yeşili ve traverten. Malzemeyi mekânın kendi ışığına göre, numuneyle seçeriz.</p>
         </li>
-        <li class="chap wrap" data-from="5.8" data-to="8.5">
+        <li class="chap wrap" data-from="6.7" data-to="8.3">
           <span class="num">03 / 04 · Mobilya</span>
           <h2>Yaşam <em>yerleşir.</em></h2>
-          <p>Kanepe, sehpa, raf ve bitki. Ölçüye göre, akışı bozmadan, her parça bir sebeple orada.</p>
+          <p>Kanepe, sehpa, berjer ve bitki. Ölçüye göre, akışı bozmadan, her parça bir sebeple orada.</p>
         </li>
-        <li class="chap wrap" data-from="8.8" data-to="10.9">
+        <li class="chap wrap" data-from="9.9" data-to="10.95">
           <span class="num">04 / 04 · Işık</span>
           <h2>Akşam <em>sıcak.</em></h2>
           <p>Kemerli nişte ve raflarda gizli LED, 2700 K. Aynı oda, gün batınca bambaşka bir his.</p>
         </li>
       </ol>
 
-      <!-- tags are placed on 3D points by js/film.js: data-at names an anchor, data-from / data-to are film seconds -->
+      <!-- data-p: a point on the 16:9 frame as fractions of its width and height; data-from / data-to: film seconds -->
       <div class="tags" aria-hidden="true">
-        <div class="tag dim" data-dim="0" data-from="0.7" data-to="3.3"><span></span></div>
-        <div class="tag dim" data-dim="1" data-from="0.9" data-to="3.3"><span></span></div>
-        <div class="tag dim" data-dim="2" data-mob="0" data-from="1.1" data-to="3.3"><span></span></div>
-        <div class="tag" data-at="arka duvar" data-from="4.1" data-to="5.6"><span>Kireç sıva · sıcak bej</span></div>
-        <div class="tag" data-at="zemin" data-mob="0" data-from="4.3" data-to="5.6"><span>Meşe parke · mat yağ</span></div>
-        <div class="tag" data-at="kanepe" data-from="7.2" data-to="8.6"><span>Ölçüye özel kanepe</span></div>
-        <div class="tag" data-at="sehpa" data-mob="0" data-from="7.4" data-to="8.6"><span>Traverten sehpa · Ø 100</span></div>
-        <div class="tag" data-at="kemerli niş" data-from="9.6" data-to="11"><span>Kemerli niş · LED 2700 K</span></div>
-        <div class="tag" data-at="Halka avize" data-mob="0" data-from="9.8" data-to="11"><span>Halka avize · Ø 100 / 72 / 48</span></div>
-        <div class="tag" data-at="nişli raf" data-mob="0" data-from="10" data-to="11"><span>Nişli raf · gizli LED</span></div>
+        <div class="tag" data-p=".525,.36" data-from="0.7" data-to="2.3"><span>Kemerli niş · Ø 120</span></div>
+        <div class="tag" data-mob="0" data-p=".25,.42" data-from="0.9" data-to="2.3"><span>Gömme raf</span></div>
+        <div class="tag" data-p=".8,.3" data-from="4.1" data-to="5.3"><span>Kireç sıva · sıcak bej</span></div>
+        <div class="tag" data-mob="0" data-p=".5,.8" data-from="4.3" data-to="5.3"><span>Malzeme numuneleri</span></div>
+        <div class="tag" data-mob="0" data-p=".27,.72" data-from="4.5" data-to="5.3"><span>Zeytin yeşili yivli kapak</span></div>
+        <div class="tag" data-p=".6,.68" data-from="6.9" data-to="8.3"><span>Bouclé kanepe</span></div>
+        <div class="tag" data-mob="0" data-p=".63,.82" data-from="7.1" data-to="8.3"><span>Traverten sehpa</span></div>
+        <div class="tag" data-mob="0" data-p=".63,.12" data-from="7.3" data-to="8.3"><span>Halka avize</span></div>
+        <div class="tag" data-p=".52,.26" data-from="10" data-to="10.95"><span>Kemerli niş · LED 2700 K</span></div>
+        <div class="tag" data-mob="0" data-p=".28,.33" data-from="10.1" data-to="10.95"><span>Işıklı raflar</span></div>
       </div>
 
       <nav class="rail" aria-label="Film bölümleri">
-        <button type="button" data-go="1.8">Plan</button>
+        <button type="button" data-go="1.4">Plan</button>
         <button type="button" data-go="4.6">Doku</button>
-        <button type="button" data-go="7.6">Mobilya</button>
-        <button type="button" data-go="10">Işık</button>
+        <button type="button" data-go="7.5">Mobilya</button>
+        <button type="button" data-go="10.4">Işık</button>
       </nav>
 
       <div class="end wrap">
@@ -148,7 +152,6 @@
           <a class="btn btn--line" href="#projeler">Projeleri gör</a>
         </div>
       </div>
-      <p class="loading" aria-hidden="true">Oda kuruluyor</p>
     </div>
   </section>
 
@@ -400,8 +403,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/site.js?v=1"></script>
-<script type="module" src="js/film.js?v=1"></script>
+<script src="js/site.js?v=2"></script>
+<script src="js/film.js?v=2"></script>
 <script type="module" src="js/studio.js?v=1"></script>
 </body>
 </html>
