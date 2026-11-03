@@ -57,10 +57,19 @@
     slab.style.setProperty('--slab', ((r.top + r.height / 2 - innerHeight / 2) * -.12).toFixed(1) + 'px');
   }
 
+  // ---------- studio picture: a slow drift inside its frame ----------
+  const smImg = $('.sm-big img'), smBox = $('.sm-big');
+  function moveStudio() {
+    if (!smImg) return;
+    const r = smBox.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    smImg.style.setProperty('--par', ((r.top + r.height / 2 - innerHeight / 2) * -.06).toFixed(1) + 'px');
+  }
+
   function onScroll() {
     const filmEnd = film.offsetTop + film.offsetHeight - innerHeight;
     top.classList.toggle('solid', scrollY > filmEnd - 10 || nav.classList.contains('open'));
-    moveReel(); moveSteps(); if (live) moveSlab();
+    moveReel(); moveSteps(); if (live) { moveSlab(); moveStudio(); }
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', () => { sizeReel(); onScroll(); });

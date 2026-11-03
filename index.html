@@ -32,7 +32,7 @@
 <link rel="preload" href="img/film/1-plan.webp" as="image" fetchpriority="high" media="(min-aspect-ratio:4/5)">
 <link rel="preload" href="img/film/1-plan-m.webp" as="image" fetchpriority="high" media="(max-aspect-ratio:4/5)">
 <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/site.css?v=5">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -160,7 +160,16 @@
   <section class="studio wrap" id="studyo" aria-labelledby="studio-h">
     <div class="studio-grid">
       <p class="eyebrow rv">Stüdyo</p>
-      <h2 id="studio-h" class="rv">Mekânı, içinde yaşayacak <em>insandan</em> başlatırız.</h2>
+      <div class="studio-main">
+        <h2 id="studio-h" class="rv">Mekânı, içinde yaşayacak <em>insandan</em> başlatırız.</h2>
+        <figure class="studio-media rv">
+          <div class="sm-big"><img src="img/studyo-doku.webp" width="580" height="502" loading="lazy" alt="Kemerli nişli, kireç sıvalı boş bir oda; zeminde meşe, ceviz, traverten ve kumaş numuneleri"></div>
+          <div class="sm-small"><img src="img/proje/banyo-zeytin.webp" width="356" height="474" loading="lazy" alt="Arqli tasarımı zeytin yeşili banyo: kemerli LED ayna ve ışıklı nişler"></div>
+          <figcaption><span>01</span>Malzeme numunelerle, mekânın kendi ışığında seçilir.</figcaption>
+          <p class="sm-note" aria-hidden="true"><b>2</b><span>kurucu tasarımcı,<br>tek masa</span></p>
+        </figure>
+      </div>
+      <div class="studio-side">
       <div class="lede rv">
         <p>Arqli, iki tasarımcının kurduğu bir iç mimarlık ve mimari tasarım stüdyosu. Bir banyonun nişinden bir kafenin sokağa açılan terasına kadar her işi aynı soruyla açıyoruz: burada kim, nasıl yaşayacak?</p>
         <p>Cevabı önce plana, sonra malzemeye ve ışığa çeviririz. Teslim ettiğimiz şey yalnızca bir görsel değil; ustanın sahada okuyabileceği bir proje.</p>
@@ -169,12 +178,13 @@
         <li><a href="https://www.instagram.com/ozgeeralpp/" target="_blank" rel="noopener"><span class="av" aria-hidden="true">Ö</span><span><small>Kurucu</small>@ozgeeralpp</span></a></li>
         <li><a href="https://www.instagram.com/mina_gurkan/" target="_blank" rel="noopener"><span class="av" aria-hidden="true">M</span><span><small>Kurucu</small>@mina_gurkan</span></a></li>
       </ul>
-      <dl class="facts rv">
-        <div><dt>Disiplin</dt><dd>İç mimarlık · Mimari</dd></div>
-        <div><dt>Ölçek</dt><dd>Konut, ofis, kafe</dd></div>
-        <div><dt>Çıktı</dt><dd>3D görsel + uygulama projesi</dd></div>
-        <div><dt>İlk adım</dt><dd>Tanışma ve ölçü</dd></div>
-      </dl>
+        <dl class="facts rv">
+          <div><dt>Disiplin</dt><dd>İç mimarlık · Mimari</dd></div>
+          <div><dt>Ölçek</dt><dd>Konut, ofis, kafe</dd></div>
+          <div><dt>Çıktı</dt><dd>3D görsel + uygulama projesi</dd></div>
+          <div><dt>İlk adım</dt><dd>Tanışma ve ölçü</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 
@@ -404,7 +414,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/site.js?v=2"></script>
+<script src="js/site.js?v=3"></script>
 <script src="js/film.js?v=3"></script>
 <script type="module" src="js/studio.js?v=1"></script>
 </body>
