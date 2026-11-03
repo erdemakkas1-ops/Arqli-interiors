@@ -55,7 +55,9 @@ Instagram cannot prefill messages, so the visitor pastes it.
 
 - Bio, founders, the porcelain note: their Instagram profile and story highlight.
 - Project photos: cropped from a phone screenshot of their grid (`python3 tools/instagram.py`,
-  source in `instagram-raw/`, kept out of git), ~356 px wide — ask for full-resolution files.
+  source in `instagram-raw/`, kept out of git), ~356 px wide, then upscaled 4× with Real-ESRGAN
+  (`tools/upscale.py`) and saved 900 px wide. Fine detail is invented by the model: ask for the
+  original files before going live.
 - Fonts (`python3 tools/fonts.py`, SIL OFL): Fraunces, Manrope, JetBrains Mono.
 - Floor texture: CC0 Poly Haven `oak_veneer_01` (same files as the D&M demo).
 
