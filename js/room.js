@@ -24,11 +24,21 @@ export const DEFAULT = { W: 5.2, D: 4.2, H: 2.8, style: 'sicak', floor: 'mese', 
 // ---------- textures ----------
 const loader = new THREE.TextureLoader();
 let OAK = null;
+// clones made before the photo has loaded wait in `oakWaiting` and are flagged for upload when it
+// arrives (a clone is born flagged, which three.js warns about while the image is still missing)
+const oakWaiting = new Set();
 function oak() {
   if (OAK) return OAK;
-  const t = loader.load(new URL('../img/tex/oak-diff.webp', import.meta.url).href);
+  const t = loader.load(new URL('../img/tex/oak-diff.webp', import.meta.url).href, () => {
+    oakWaiting.forEach(c => { c.needsUpdate = true; }); oakWaiting.clear();
+  });
   t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
   OAK = t; return t;
+}
+function oakClone() {
+  const t = oak().clone();
+  if (!t.image) { t.version = 0; oakWaiting.add(t); }
+  return t;
 }
 function canvasTex(w, h, draw, repeat = true) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -127,7 +137,7 @@ export function build(cfg = {}) {
   const M = {
     wall: (rep = 1) => new THREE.MeshStandardMaterial({ color: P.wall, map: plasterRep(rep), roughness: .95 }),
     wall2: (rep = 1) => new THREE.MeshStandardMaterial({ color: P.wall2, map: plasterRep(rep), roughness: .95 }),
-    wood: () => { const t = oak().clone(); t.repeat.set(.6, .6); return new THREE.MeshStandardMaterial({ color: new THREE.Color(P.wood).lerp(new THREE.Color('#ffffff'), .25), map: t, roughness: .55 }); },
+    wood: () => { const t = oakClone(); t.repeat.set(.6, .6); return new THREE.MeshStandardMaterial({ color: new THREE.Color(P.wood).lerp(new THREE.Color('#ffffff'), .25), map: t, roughness: .55 }); },
     fabric: (c = P.fabric) => new THREE.MeshStandardMaterial({ color: c, roughness: .98 }),
     metal: (c = P.metal) => new THREE.MeshStandardMaterial({ color: c, roughness: .35, metalness: .85 }),
     stone: () => new THREE.MeshStandardMaterial({ color: '#ffffff', map: travertine(), roughness: .6 }),
@@ -160,7 +170,7 @@ export function build(cfg = {}) {
     const p = part('shell', 'zemin');
     let fm;
     if (cfg.floor === 'mese' || cfg.floor === 'ceviz') {
-      const t = oak().clone(); t.repeat.set(W / 1.6, D / 1.6);
+      const t = oakClone(); t.repeat.set(W / 1.6, D / 1.6);
       fm = new THREE.MeshStandardMaterial({ map: t, color: cfg.floor === 'ceviz' ? '#8a6648' : '#f2e6d6', roughness: .5 });
     } else if (cfg.floor === 'traverten') {
       const t = travertine().clone(); t.needsUpdate = true; t.repeat.set(W / 1.2, D / 1.2);
