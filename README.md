@@ -24,8 +24,10 @@ film seconds 0–12. Prompts and the edit chain are in `GEMINI.md`; the original
 - `html.live-film` is set by the inline script in `<head>`. Without it (reduced motion, no JS,
   `?still`) the film is the evening frame with the chapters as text.
 - Tags use `data-p` (a point on the 16:9 frame as fractions) and `data-from`/`data-to` in film
-  seconds; `data-mob="0"` hides a tag on phones. Phones crop the same frames (object-position 52 %);
-  9:16 versions from Gemini would frame them better.
+  seconds; `data-m` is the same point on the 9:16 frames, `data-mob="0"` hides a tag on phones.
+- Tall screens (`max-aspect-ratio:4/5`, the same query in the `<source>` elements and `film.js`) get
+  the 9:16 frames (`*-m`). Those were generated one by one, so `tools/keyframes.py` scales and moves
+  each to put its arch on the day frame's (`PHONE` holds the measured arch and floor positions).
 - `__film.seek(t)` in the console jumps to a film second.
 - The 3D room (`js/room.js`, three.js) now lives only in **Mekânını tasarla**;
   `img/film-poster.webp` is its still before WebGL is ready.

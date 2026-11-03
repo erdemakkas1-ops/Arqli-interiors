@@ -29,9 +29,10 @@
   }
 }
 </script>
-<link rel="preload" href="img/film/1-plan.webp" as="image" fetchpriority="high">
+<link rel="preload" href="img/film/1-plan.webp" as="image" fetchpriority="high" media="(min-aspect-ratio:4/5)">
+<link rel="preload" href="img/film/1-plan-m.webp" as="image" fetchpriority="high" media="(max-aspect-ratio:4/5)">
 <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -85,10 +86,10 @@
   <section class="film" id="film" aria-label="Bir salonun eskizden akşam ışığına hikâyesi">
     <div class="stage">
       <div class="frames">
-        <img class="fr fr-1" src="img/film/1-plan.webp" width="1024" height="572" alt="" fetchpriority="high">
-        <img class="fr fr-2" src="img/film/2-doku.webp" width="1024" height="572" alt="">
-        <img class="fr fr-3" src="img/film/3-gunduz.webp" width="1024" height="572" alt="">
-        <img class="fr fr-4" src="img/film/4-aksam.webp" width="1024" height="572" alt="Akşam ışığında salon: LED'li kemerli niş, ışıklı ceviz kitaplık, bouclé kanepe, traverten sehpa, zeytin yeşili berjer ve halka avize">
+        <picture class="fr fr-1"><source media="(max-aspect-ratio:4/5)" srcset="img/film/1-plan-m.webp" width="572" height="1024"><img src="img/film/1-plan.webp" width="1024" height="572" alt="" fetchpriority="high"></picture>
+        <picture class="fr fr-2"><source media="(max-aspect-ratio:4/5)" srcset="img/film/2-doku-m.webp" width="572" height="1024"><img src="img/film/2-doku.webp" width="1024" height="572" alt=""></picture>
+        <picture class="fr fr-3"><source media="(max-aspect-ratio:4/5)" srcset="img/film/3-gunduz-m.webp" width="572" height="1024"><img src="img/film/3-gunduz.webp" width="1024" height="572" alt=""></picture>
+        <picture class="fr fr-4"><source media="(max-aspect-ratio:4/5)" srcset="img/film/4-aksam-m.webp" width="572" height="1024"><img src="img/film/4-aksam.webp" width="1024" height="572" alt="Akşam ışığında salon: LED'li kemerli niş, ışıklı ceviz kitaplık, bouclé kanepe, traverten sehpa, zeytin yeşili berjer ve halka avize"></picture>
         <i class="seam"></i>
       </div>
       <div class="scrim"></div>
@@ -124,18 +125,18 @@
         </li>
       </ol>
 
-      <!-- data-p: a point on the 16:9 frame as fractions of its width and height; data-from / data-to: film seconds -->
+      <!-- data-p / data-m: a point on the 16:9 / 9:16 frame as fractions of its width and height; data-from / data-to: film seconds -->
       <div class="tags" aria-hidden="true">
-        <div class="tag" data-p=".525,.36" data-from="0.7" data-to="2.3"><span>Kemerli niş · Ø 120</span></div>
-        <div class="tag" data-mob="0" data-p=".25,.42" data-from="0.9" data-to="2.3"><span>Gömme raf</span></div>
-        <div class="tag" data-p=".8,.3" data-from="4.1" data-to="5.3"><span>Kireç sıva · sıcak bej</span></div>
-        <div class="tag" data-mob="0" data-p=".5,.8" data-from="4.3" data-to="5.3"><span>Malzeme numuneleri</span></div>
-        <div class="tag" data-mob="0" data-p=".27,.72" data-from="4.5" data-to="5.3"><span>Zeytin yeşili yivli kapak</span></div>
-        <div class="tag" data-p=".6,.68" data-from="6.9" data-to="8.3"><span>Bouclé kanepe</span></div>
-        <div class="tag" data-mob="0" data-p=".63,.82" data-from="7.1" data-to="8.3"><span>Traverten sehpa</span></div>
-        <div class="tag" data-mob="0" data-p=".63,.12" data-from="7.3" data-to="8.3"><span>Halka avize</span></div>
-        <div class="tag" data-p=".52,.26" data-from="10" data-to="10.95"><span>Kemerli niş · LED 2700 K</span></div>
-        <div class="tag" data-mob="0" data-p=".28,.33" data-from="10.1" data-to="10.95"><span>Işıklı raflar</span></div>
+        <div class="tag" data-p=".525,.36" data-m=".52,.46" data-from="0.7" data-to="2.3"><span>Kemerli niş · Ø 120</span></div>
+        <div class="tag" data-mob="0" data-p=".25,.42" data-m=".15,.38" data-from="0.9" data-to="2.3"><span>Gömme raf</span></div>
+        <div class="tag" data-p=".8,.3" data-m=".8,.33" data-from="4.1" data-to="5.3"><span>Kireç sıva · sıcak bej</span></div>
+        <div class="tag" data-mob="0" data-p=".5,.8" data-m=".5,.68" data-from="4.3" data-to="5.3"><span>Malzeme numuneleri</span></div>
+        <div class="tag" data-mob="0" data-p=".27,.72" data-m=".17,.62" data-from="4.5" data-to="5.3"><span>Zeytin yeşili yivli kapak</span></div>
+        <div class="tag" data-p=".6,.68" data-m=".69,.61" data-from="6.9" data-to="8.3"><span>Bouclé kanepe</span></div>
+        <div class="tag" data-mob="0" data-p=".63,.82" data-m=".63,.69" data-from="7.1" data-to="8.3"><span>Traverten sehpa</span></div>
+        <div class="tag" data-mob="0" data-p=".63,.12" data-m=".66,.3" data-from="7.3" data-to="8.3"><span>Halka avize</span></div>
+        <div class="tag" data-p=".52,.26" data-m=".6,.4" data-from="10" data-to="10.95"><span>Kemerli niş · LED 2700 K</span></div>
+        <div class="tag" data-mob="0" data-p=".28,.33" data-m=".19,.4" data-from="10.1" data-to="10.95"><span>Işıklı raflar</span></div>
       </div>
 
       <nav class="rail" aria-label="Film bölümleri">
@@ -404,7 +405,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/site.js?v=2"></script>
-<script src="js/film.js?v=2"></script>
+<script src="js/film.js?v=3"></script>
 <script type="module" src="js/studio.js?v=1"></script>
 </body>
 </html>

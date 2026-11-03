@@ -1,4 +1,5 @@
-// Arqli: the scroll film. Four Gemini frames of one living room from one camera (img/film/),
+// Arqli: the scroll film. Four Gemini frames of one living room from one camera (img/film/; *-m are
+// the 9:16 versions for tall screens),
 // scrubbed over film seconds 0–12:
 //   0–2.4   Plan     the architect's sketch
 //   2.4–3.9 → Doku   colour wipes in from left to right behind a warm line: the finished surfaces
@@ -14,12 +15,13 @@
   const smooth = (a, b, v) => { const x = clamp((v - a) / (b - a)); return x * x * (3 - 2 * x); };
 
   const stage = $('.stage'), frames = $('.frames'), seam = $('.seam');
-  const f2 = $('.fr-2'), f3 = $('.fr-3'), f4 = $('.fr-4');
+  const f2 = $('.fr-2 img'), f3 = $('.fr-3 img'), f4 = $('.fr-4 img');
+  const pt = v => v && v.split(',').map(Number);
   [f2, f3, f4].forEach(img => img.decode?.().catch(() => {}));
   const intro = $('.intro'), introShade = $('.scrim-intro'), chaps = $$('.chap'), endEl = $('.end'), rail = $('.rail'), railBtns = $$('button', rail);
-  const tags = $$('.tag').map(el => ({ el, p: el.dataset.p.split(',').map(Number), from: +el.dataset.from, to: +el.dataset.to }));
-  const IA = 1024 / 572;       // the frames' aspect
-  const POS = [.52, .5];       // object-position of the frames (keep in step with the CSS)
+  const tags = $$('.tag').map(el => ({ el, d: pt(el.dataset.p), m: pt(el.dataset.m), from: +el.dataset.from, to: +el.dataset.to }));
+  // the same query as the <source> elements, so tags follow the picture that is actually shown
+  const portrait = matchMedia('(max-aspect-ratio:4/5)');
   const phone = matchMedia('(max-width:760px)');
   let W = 1, H = 1;
 
@@ -39,12 +41,15 @@
     const ci = t < 3.1 ? 0 : t < 5.95 ? 1 : t < 9.1 ? 2 : 3;
     railBtns.forEach((b, i) => { b.classList.toggle('on', i === ci); b.setAttribute('aria-current', i === ci ? 'step' : 'false'); });
     // tags sit on points of the picture: map them through object-fit: cover, the object-position and the push-in
+    // object-fit: cover; object-position 52% 50% on the wide frames, centred on the tall ones (keep in step with the CSS)
+    const IA = portrait.matches ? 572 / 1024 : 1024 / 572, POS = portrait.matches ? [.5, .5] : [.52, .5];
     const rw = W / H > IA ? W : H * IA, rh = rw / IA, ox = (W - rw) * POS[0], oy = (H - rh) * POS[1];
     for (const g of tags) {
-      const on = t >= g.from && t < g.to && !(phone.matches && g.el.dataset.mob === '0');
+      const p = portrait.matches ? g.m : g.d;
+      const on = !!p && t >= g.from && t < g.to && !(phone.matches && g.el.dataset.mob === '0');
       g.el.classList.toggle('on', on);
       if (!on) continue;
-      const x = W * .5 + (ox + g.p[0] * rw - W * .5) * s, y = H * .55 + (oy + g.p[1] * rh - H * .55) * s;
+      const x = W * .5 + (ox + p[0] * rw - W * .5) * s, y = H * .55 + (oy + p[1] * rh - H * .55) * s;
       const flip = x > W * .66;
       g.el.classList.toggle('flip', flip);
       const left = clamp(x + (flip ? -g.el.offsetWidth + 5 : -5), 8, W - g.el.offsetWidth - 8);
