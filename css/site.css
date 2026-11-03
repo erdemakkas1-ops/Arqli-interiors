@@ -267,22 +267,31 @@ html:not(.live-film) .film .end{position:static;opacity:1;transform:none;padding
 .svc-head{display:grid;gap:14px;margin-bottom:clamp(40px,7vh,72px)}
 .svc-head h2{font-size:clamp(2.6rem,5vw,5rem);line-height:.98;max-width:14ch}
 .svc-head h2 em{color:var(--warm-ink)}
-.svc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
-.svc-list li{position:relative;padding:28px 28px 40px 0;border-bottom:1px solid var(--line)}
-.svc-list li:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid var(--line)}
+/* equal columns: the gap carries the spacing, a line in the middle of each gap divides them */
+.svc-list{--cg:56px;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--cg);border-top:1px solid var(--ink)}
+.svc-list li{position:relative;padding:28px 0 40px;border-bottom:1px solid var(--line)}
+.svc-list li::before{content:"";position:absolute;top:0;bottom:-1px;left:calc(var(--cg) / -2);width:1px;background:var(--line)}
+.svc-list li:nth-child(3n+1)::before{display:none}
+/* each service opens with its picture; it uncovers from the bottom as the card reveals */
+.svc-ph{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:6px;margin-bottom:22px;background:var(--paper-2)}
+.svc-ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.svc-list li:hover .svc-ph img{transform:scale(1.04)}
+.js .svc-list li.rv .svc-ph{clip-path:inset(18% 0 0 0);transition:clip-path 1.1s var(--ease)}
+.js .svc-list li.rv.in .svc-ph{clip-path:inset(0)}
+@media (prefers-reduced-motion:reduce){.js .svc-list li.rv .svc-ph{clip-path:none}}
 .svc-list .n{font:500 .7rem/1 var(--f-mono);letter-spacing:.12em;color:var(--warm-ink)}
 .svc-list h3{font-size:1.75rem;line-height:1.08;margin:18px 0 10px}
 .svc-list p{margin:0;color:var(--ink-dim);max-width:26rem}
 .svc-list li::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--ink);transition:width .6s var(--ease)}
 .svc-list li:hover::after{width:100%}
 @media (max-width:900px){
-  .svc-list{grid-template-columns:1fr 1fr}
-  .svc-list li:not(:nth-child(3n+1)){padding-left:0;border-left:0}
-  .svc-list li:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}
+  .svc-list{--cg:40px;grid-template-columns:1fr 1fr}
+  .svc-list li:nth-child(3n+1)::before{display:block}
+  .svc-list li:nth-child(odd)::before{display:none}
 }
 @media (max-width:560px){
   .svc-list{grid-template-columns:1fr}
-  .svc-list li:nth-child(even){padding-left:0;border-left:0}
+  .svc-list li::before{display:none!important}
   .svc-list li{padding:24px 0 28px}
 }
 
