@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6rj5h/11RW1jXs0+r4oFTwr67CrnoXK44RvliDZuAdI=' 'sha256-WRiQfQH3s+M++OCYB3KlV5MInC1+1pIVkuUUBpCwoKM='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Can Mimarlık · İç Mimarlık &amp; Tasarım</title>
+<meta name="description" content="Can Mimarlık (Cem Can): iç mimari tasarım ve projelendirme, 3D görselleştirme, teknik çizim. Mutfak, banyo, tadilat ve yenileme.">
+<meta name="theme-color" content="#1b1916">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Can Mimarlık · Her mekân doğru planlanmış bir fikirle başlar">
+<meta property="og:description" content="İç mimari tasarım, 3D görselleştirme ve teknik çizim. Mutfak · Banyo · Tadilat.">
+<!-- TODO at go-live: absolute og:image / og:url / canonical (needs the final domain), see README -->
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // before the first paint: the scroll film and reveals run only with JS and motion allowed
+  document.documentElement.classList.add('js');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]still\b/.test(location.search)) document.documentElement.classList.add('live-film');
+</script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./js/vendor/three.module.min.js",
+    "three/addons/environments/RoomEnvironment.js": "./js/vendor/RoomEnvironment.js",
+    "three/addons/geometries/RoundedBoxGeometry.js": "./js/vendor/RoundedBoxGeometry.js"
+  }
+}
+</script>
+<link rel="preload" href="img/film/1-plan.webp" as="image" fetchpriority="high" media="(min-aspect-ratio:4/5)">
+<link rel="preload" href="img/film/1-plan-m.webp" as="image" fetchpriority="high" media="(max-aspect-ratio:4/5)">
+<link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=8">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Can Mimarlık",
+  "description": "İç mimari tasarım ve projelendirme: konsept, 3D görselleştirme ve teknik çizim.",
+  "sameAs": ["https://www.instagram.com/canmimarlik_studio/"],
+  "founder": {"@type": "Person", "name": "Cem Can", "sameAs": "https://www.instagram.com/canmimarlik_studio/"}
+}
+</script>
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true">
+  <!-- the Can mark: a plan-view "C" (an open wall) with a dark column and a signed "cm" -->
+  <symbol id="mark" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="49" fill="#efebe4"/>
+    <path d="M70 31A27 27 0 1 0 70 69" fill="none" stroke="#2b2926" stroke-width="7" stroke-linecap="butt"/>
+    <rect x="46" y="44" width="12" height="12" fill="#2b2926"/>
+    <path d="M62 31h14M62 69h14" stroke="#2b2926" stroke-width="1.3"/>
+    <text x="63" y="56" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="14" fill="#2b2926">cm</text>
+  </symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 16V5a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M9 6 3 12l6 6M15 6l6 6-6 6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+</svg>
+
+<header class="top wrap" id="top">
+  <a class="brand" href="#film" aria-label="Can Mimarlık, sayfa başı">
+    <svg aria-hidden="true"><use href="#mark"/></svg>
+    <span><b>Can</b><small>Mimarlık</small></span>
+  </a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü"><span></span></button>
+  <nav class="nav" id="nav" aria-label="Ana menü">
+    <a href="#studyo">Stüdyo</a>
+    <a href="#projeler">Projeler</a>
+    <a href="#hizmetler">Hizmetler</a>
+    <a href="#tasarla">Mekânını tasarla</a>
+    <a class="btn btn--line" href="#iletisim">Proje başlat</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ===== film: a room drawn, finished, furnished and lit as the page scrolls ===== -->
+  <section class="film" id="film" aria-label="Bir salonun eskizden akşam ışığına hikâyesi">
+    <div class="stage">
+      <div class="frames">
+        <picture class="fr fr-1"><source media="(max-aspect-ratio:4/5)" srcset="img/film/1-plan-m.webp" width="572" height="1024"><img src="img/film/1-plan.webp" width="1024" height="572" alt="" fetchpriority="high"></picture>
+        <picture class="fr fr-2"><source media="(max-aspect-ratio:4/5)" srcset="img/film/2-doku-m.webp" width="572" height="1024"><img src="img/film/2-doku.webp" width="1024" height="572" alt=""></picture>
+        <picture class="fr fr-3"><source media="(max-aspect-ratio:4/5)" srcset="img/film/3-gunduz-m.webp" width="572" height="1024"><img src="img/film/3-gunduz.webp" width="1024" height="572" alt=""></picture>
+        <picture class="fr fr-4"><source media="(max-aspect-ratio:4/5)" srcset="img/film/4-aksam-m.webp" width="572" height="1024"><img src="img/film/4-aksam.webp" width="1024" height="572" alt="Akşam ışığında salon: LED'li kemerli niş, ışıklı ceviz kitaplık, bouclé kanepe, traverten sehpa, zeytin yeşili berjer ve halka avize"></picture>
+        <i class="seam"></i>
+      </div>
+      <div class="scrim"></div>
+      <div class="scrim scrim-intro"></div>
+
+      <div class="intro wrap">
+        <p class="eyebrow">Can Mimarlık · İç mimarlık &amp; tasarım</p>
+        <h1>Her mekân, doğru planlanmış bir <em>fikirle başlar.</em></h1>
+        <p>İç mimari tasarım, 3D görselleştirme ve teknik çizim. Estetiği, işlevi ve teknik detayı baştan birlikte kurarız.</p>
+        <div class="hint"><i></i>Kaydırın: eskizden akşam ışığına</div>
+      </div>
+
+      <ol class="chapters">
+        <li class="chap wrap" data-from="0.4" data-to="2.3">
+          <span class="num">01 / 04 · Plan</span>
+          <h2>Önce <em>çizgi.</em></h2>
+          <p>Ölçü alınır, yerleşim ve dolaşım alanları çizilir. Her niş, her raf ve her ışık noktası daha ilk eskizde yerini bulur.</p>
+        </li>
+        <li class="chap wrap" data-from="3.9" data-to="5.3">
+          <span class="num">02 / 04 · Doku</span>
+          <h2>Sonra <em>doku.</em></h2>
+          <p>Kireç sıva, ceviz, zeytin yeşili ve traverten. Malzeme seçimi, mekânın kendi ışığında ve numuneyle yapılır.</p>
+        </li>
+        <li class="chap wrap" data-from="6.7" data-to="8.3">
+          <span class="num">03 / 04 · Mobilya</span>
+          <h2>Yaşam <em>yerleşir.</em></h2>
+          <p>Kanepe, sehpa, berjer ve bitki. Ölçüye göre, akışı bozmadan, her parça bir sebeple orada.</p>
+        </li>
+        <li class="chap wrap" data-from="9.9" data-to="10.95">
+          <span class="num">04 / 04 · Işık</span>
+          <h2>Akşam <em>sıcak.</em></h2>
+          <p>Kemerli nişte ve raflarda gizli LED, 2700 K. Aynı oda, gün batınca bambaşka bir his.</p>
+        </li>
+      </ol>
+
+      <!-- data-p / data-m: a point on the 16:9 / 9:16 frame as fractions of its width and height; data-from / data-to: film seconds -->
+      <div class="tags" aria-hidden="true">
+        <div class="tag" data-p=".525,.36" data-m=".52,.46" data-from="0.7" data-to="2.3"><span>Kemerli niş · Ø 120</span></div>
+        <div class="tag" data-mob="0" data-p=".25,.42" data-m=".15,.38" data-from="0.9" data-to="2.3"><span>Gömme raf</span></div>
+        <div class="tag" data-p=".8,.3" data-m=".8,.33" data-from="4.1" data-to="5.3"><span>Kireç sıva · sıcak bej</span></div>
+        <div class="tag" data-mob="0" data-p=".5,.8" data-m=".5,.68" data-from="4.3" data-to="5.3"><span>Malzeme numuneleri</span></div>
+        <div class="tag" data-mob="0" data-p=".27,.72" data-m=".17,.62" data-from="4.5" data-to="5.3"><span>Zeytin yeşili yivli kapak</span></div>
+        <div class="tag" data-p=".6,.68" data-m=".69,.61" data-from="6.9" data-to="8.3"><span>Bouclé kanepe</span></div>
+        <div class="tag" data-mob="0" data-p=".63,.82" data-m=".63,.69" data-from="7.1" data-to="8.3"><span>Traverten sehpa</span></div>
+        <div class="tag" data-mob="0" data-p=".63,.12" data-m=".66,.3" data-from="7.3" data-to="8.3"><span>Halka avize</span></div>
+        <div class="tag" data-p=".52,.26" data-m=".6,.4" data-from="10" data-to="10.95"><span>Kemerli niş · LED 2700 K</span></div>
+        <div class="tag" data-mob="0" data-p=".28,.33" data-m=".19,.4" data-from="10.1" data-to="10.95"><span>Işıklı raflar</span></div>
+      </div>
+
+      <nav class="rail" aria-label="Film bölümleri">
+        <button type="button" data-go="1.4">Plan</button>
+        <button type="button" data-go="4.6">Doku</button>
+        <button type="button" data-go="7.5">Mobilya</button>
+        <button type="button" data-go="10.4">Işık</button>
+      </nav>
+
+      <div class="end wrap">
+        <h2>Sıradaki mekân <em>sizinki</em> olsun.</h2>
+        <div class="acts">
+          <a class="btn btn--warm" href="#tasarla">Mekânını tasarla</a>
+          <a class="btn btn--line" href="#projeler">Projeleri gör</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== studio ===== -->
+  <section class="studio wrap" id="studyo" aria-labelledby="studio-h">
+    <div class="studio-grid">
+      <p class="eyebrow rv">Stüdyo</p>
+      <div class="studio-main">
+        <h2 id="studio-h" class="rv">Mekânı, içinde yaşayacak <em>insandan</em> başlatırız.</h2>
+        <figure class="studio-media rv">
+          <div class="sm-big"><img src="img/studyo-doku.webp" width="580" height="502" loading="lazy" alt="Kemerli nişli, kireç sıvalı boş bir oda; zeminde meşe, ceviz, traverten ve kumaş numuneleri"></div>
+          <div class="sm-small"><img src="img/hizmet/mutfak-banyo.webp" width="825" height="1024" loading="lazy" alt="Ölçüye özel lavabo dolabı, LED aynalı ve ışıklı nişli banyo görseli"></div>
+          <figcaption><span>01</span>Malzeme numunelerle, mekânın kendi ışığında seçilir.</figcaption>
+          <p class="sm-note" aria-hidden="true"><b>3D</b><span>görsel, teknik çizim,<br>tek masada</span></p>
+        </figure>
+      </div>
+      <div class="studio-side">
+      <div class="lede rv">
+        <p>Can Mimarlık, Cem Can’ın iç mimari tasarım ve projelendirme stüdyosu. Mutfaktan banyoya, tadilattan komple yenilemeye her işi aynı soruyla açarız: bu mekânda kim, nasıl yaşayacak?</p>
+        <p>Cevabı önce plana, sonra malzemeye ve ışığa çeviririz. Teslim ettiğimiz şey yalnızca bir görsel değil; ustanın sahada okuyabileceği bir teknik proje.</p>
+      </div>
+      <ul class="founders rv" aria-label="Tasarımcı">
+        <li><a href="https://www.instagram.com/canmimarlik_studio/" target="_blank" rel="noopener"><span class="av" aria-hidden="true">C</span><span><small>İç mimar</small>Cem Can</span></a></li>
+      </ul>
+        <dl class="facts rv">
+          <div><dt>Disiplin</dt><dd>İç mimari tasarım</dd></div>
+          <div><dt>Alan</dt><dd>Mutfak, banyo, tadilat</dd></div>
+          <div><dt>Çıktı</dt><dd>3D görsel + teknik çizim</dd></div>
+          <div><dt>İlk adım</dt><dd>Tanışma ve ölçü</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== projects: a horizontal reel, pinned and scrubbed by scroll on wide screens ===== -->
+  <section class="reel" id="projeler" aria-labelledby="proj-h">
+    <div class="reel-pin">
+      <div class="reel-head wrap">
+        <div>
+          <p class="eyebrow">Projeler</p>
+          <h2 id="proj-h">Seçili <em>işler.</em></h2>
+        </div>
+        <p>Mutfaktan banyoya, son paylaşımlarımızdan bir seçki. Her kart ilgili Instagram gönderisini açar.</p>
+      </div>
+      <div class="reel-track" id="reel">
+        <a class="pcard pcard--tall" href="https://www.instagram.com/p/DgNrCEUIuGU/" target="_blank" rel="noopener">
+          <div class="ph ph--ig" aria-hidden="true"><span class="ph-n">01</span><span class="ph-t">Banyo</span><svg><use href="#i-ig"/></svg></div>
+          <div class="cap"><span class="meta"><span>Banyo</span><span>Yenileme</span></span><h3>Banyo yenileme</h3><p>Alan planlaması, malzeme seçimi, aydınlatma ve işlevsel detaylar bir araya gelir.</p></div>
+        </a>
+        <a class="pcard" href="https://www.instagram.com/p/DgDfCUbIREg/" target="_blank" rel="noopener">
+          <div class="ph ph--ig" aria-hidden="true"><span class="ph-n">02</span><span class="ph-t">Mutfak</span><svg><use href="#i-ig"/></svg></div>
+          <div class="cap"><span class="meta"><span>Mutfak</span><span>Tasarım</span></span><h3>Mutfak tasarımı</h3><p>Estetik, konfor ve işlevselliğin buluştuğu özgün bir yaşam alanı.</p></div>
+        </a>
+        <a class="pcard" href="https://www.instagram.com/p/DgHfx2YiFuu/" target="_blank" rel="noopener">
+          <div class="ph ph--ig" aria-hidden="true"><span class="ph-n">03</span><span class="ph-t">Detay</span><svg><use href="#i-ig"/></svg></div>
+          <div class="cap"><span class="meta"><span>Detay</span><span>Mimari tasarım</span></span><h3>Gizli detaylar</h3><p>Gizli menteşeler, gömme süpürgelikler ve entegre sistemler.</p></div>
+        </a>
+        <a class="pcard" href="https://www.instagram.com/p/DgP-ULKCHXM/" target="_blank" rel="noopener">
+          <div class="ph ph--ig" aria-hidden="true"><span class="ph-n">04</span><span class="ph-t">Banyo</span><svg><use href="#i-ig"/></svg></div>
+          <div class="cap"><span class="meta"><span>Banyo</span><span>Malzeme & detay</span></span><h3>Banyoda şıklık</h3><p>Doğru malzeme seçimi ve güçlü detaylarla zamansız estetik.</p></div>
+        </a>
+        <a class="pcard" href="https://www.instagram.com/p/DgKkGfLIeWl/" target="_blank" rel="noopener">
+          <div class="ph ph--ig" aria-hidden="true"><span class="ph-n">05</span><span class="ph-t">Plan</span><svg><use href="#i-ig"/></svg></div>
+          <div class="cap"><span class="meta"><span>Plan</span><span>Mekân kurgusu</span></span><h3>Dolaşım ve bütünlük</h3><p>İşlevsellik, dolaşım alanları, malzeme ve estetik bütünlüğü.</p></div>
+        </a>
+        <a class="pcard" href="https://www.instagram.com/p/DgFSB8KImbr/" target="_blank" rel="noopener">
+          <div class="ph ph--ig" aria-hidden="true"><span class="ph-n">06</span><span class="ph-t">Konsept</span><svg><use href="#i-ig"/></svg></div>
+          <div class="cap"><span class="meta"><span>Konsept</span><span>Boş alandan yaşam alanına</span></span><h3>Size özel yaşam alanı</h3><p>Konsept tasarımdan uygulamaya, boş alanı konforlu bir mekâna çeviririz.</p></div>
+        </a>
+        <a class="pcard pcard--cta" href="https://www.instagram.com/canmimarlik_studio/" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-ig"/></svg>
+          <span>Tüm projeler ve çalışma videoları</span>
+          <b>@canmimarlik_studio <svg aria-hidden="true"><use href="#i-arrow"/></svg></b>
+        </a>
+      </div>
+      <div class="reel-bar wrap" aria-hidden="true"><i id="reel-prog"></i></div>
+    </div>
+  </section>
+
+  <!-- ===== services ===== -->
+  <section class="services wrap" id="hizmetler" aria-labelledby="svc-h">
+    <div class="svc-head">
+      <p class="eyebrow rv">Hizmetler</p>
+      <h2 id="svc-h" class="rv">Fikirden <em>teslime</em>, tek masada.</h2>
+    </div>
+    <ol class="svc-list">
+      <li class="rv"><div class="svc-ph"><img src="img/hizmet/konsept.webp" width="825" height="1024" loading="lazy" alt="Ahşap, traverten, kireç sıva ve kumaş numuneleri, zeytin yeşili renk kartı, pirinç kulp ve kemerli niş eskizi"></div><span class="n">01</span><h3>Konsept tasarım</h3><p>Stil, renk ve malzeme yönü. Boş alanı size özel bir yaşam alanına çeviren ilk adım.</p></li>
+      <li class="rv"><div class="svc-ph"><img src="img/hizmet/3d.webp" width="825" height="1024" loading="lazy" alt="Kemerli LED nişli, bouclé kanepeli bir salonun 3D görseli"></div><span class="n">02</span><h3>3D görselleştirme</h3><p>Fotogerçekçi render ve izometrik kesitler. Uygulamadan önce gündüz ve akşam halini görün.</p></li>
+      <li class="rv"><div class="svc-ph"><img src="img/hizmet/uygulama.webp" width="825" height="1024" loading="lazy" alt="Çizim masasında kat planı ve kemerli niş görünüşü, cetvel ve eskiz kâğıdı"></div><span class="n">03</span><h3>Teknik çizim &amp; uygulama</h3><p>Plan, kesit, detay paftaları: ustanın sahada okuyacağı çizimler.</p></li>
+      <li class="rv"><div class="svc-ph"><img src="img/hizmet/mutfak-banyo.webp" width="825" height="1024" loading="lazy" alt="Zeytin yeşili yivli lavabo dolabı, traverten tezgah, LED aynalı ve ışıklı nişli banyo"></div><span class="n">04</span><h3>Mutfak &amp; banyo</h3><p>Alan planlaması, ölçüye özel dolap, malzeme seçimi ve ıslak hacim detayları.</p></li>
+      <li class="rv"><div class="svc-ph"><img src="img/studyo-doku.webp" width="580" height="502" loading="lazy" alt="Yenilenmiş, kireç sıvalı boş bir oda; zeminde malzeme numuneleri"></div><span class="n">05</span><h3>Tadilat &amp; yenileme</h3><p>Mevcut mekânı baştan kurgulama: yıkım-yapım planı, yeni yerleşim ve uygulama takibi.</p></li>
+      <li class="rv"><div class="svc-ph"><img src="img/hizmet/aydinlatma.webp" width="825" height="1024" loading="lazy" alt="Yatak üzerinde yanan üç halkalı sarkıt avize ve duvar aplikleri"></div><span class="n">06</span><h3>Aydınlatma &amp; malzeme</h3><p>Gizli LED, sarkıt ve aplik; malzeme seçimi mekânın ışığıyla birlikte düşünülür.</p></li>
+    </ol>
+  </section>
+
+  <!-- ===== material note: from their story highlight ===== -->
+  <section class="note dark wrap" id="malzeme" aria-labelledby="note-h">
+    <div class="note-grid">
+      <div>
+        <p class="eyebrow rv">Detay notu</p>
+        <h2 id="note-h" class="rv">Küçük detay, <em>büyük fark.</em></h2>
+        <blockquote class="rv">Mimari tasarımda küçük detaylar, büyük farklar yaratır. Gizli menteşeler, gömme süpürgelikler ve entegre sistemler.<cite>Can Mimarlık, Instagram</cite></blockquote>
+      </div>
+      <ul class="why">
+        <li class="rv"><b>Gizli menteşe</b><span>Kapı ve dolap yüzeyi kesintisiz kalır, çizgiyi hiçbir şey bölmez.</span></li>
+        <li class="rv"><b>Gömme süpürgelik</b><span>Duvar ile zemin arasında sade, temiz bir birleşim.</span></li>
+        <li class="rv"><b>Entegre sistemler</b><span>Aydınlatma ve dolap sistemleri yüzeyin içinde, göze takılmadan çalışır.</span></li>
+        <li class="rv"><b>Teknik çizimde karar</b><span>Bu detayların hepsi uygulamadan önce çizimde çözülür.</span></li>
+      </ul>
+    </div>
+    <div class="slab" aria-hidden="true"></div>
+  </section>
+
+  <!-- ===== process ===== -->
+  <section class="process wrap" id="surec" aria-labelledby="proc-h">
+    <div class="proc-head">
+      <p class="eyebrow rv">Süreç</p>
+      <h2 id="proc-h" class="rv">Beş adımda <em>mekân.</em></h2>
+    </div>
+    <ol class="steps" id="steps">
+      <li><span class="dot"></span><b>Tanışma &amp; ölçü</b><p>Mekânı görür, ölçüleri alır, nasıl yaşadığınızı dinleriz.</p></li>
+      <li><span class="dot"></span><b>Konsept</b><p>Yerleşim alternatifleri ve moodboard ile yön belirlenir.</p></li>
+      <li><span class="dot"></span><b>3D görsel</b><p>Gündüz ve akşam render’larıyla son kararlar verilir.</p></li>
+      <li><span class="dot"></span><b>Uygulama projesi</b><p>Teknik çizimler, malzeme listesi ve aydınlatma planı.</p></li>
+      <li><span class="dot"></span><b>Uygulama</b><p>Sahada ekip ve tedarikçilerle birlikte, ışık yanana kadar.</p></li>
+    </ol>
+  </section>
+
+  <!-- ===== configurator ===== -->
+  <section class="design wrap" id="tasarla" aria-labelledby="des-h">
+    <div class="des-head">
+      <div>
+        <p class="eyebrow">Mekânını tasarla</p>
+        <h2 id="des-h">Kendi salonunu <em>kur.</em></h2>
+      </div>
+      <p>Stili, duvar detayını, zemini ve ışığı seçin; salon üç boyutlu kurulsun. Gündüzden akşama çevirin, beğendiğiniz kombinasyonu bize gönderin, gerisini birlikte çizelim.</p>
+    </div>
+    <div class="des-body">
+      <div class="des-stage">
+        <figure class="view" id="view">
+          <img class="view-still" src="img/film-poster.webp" width="1600" height="900" alt="">
+          <canvas id="s3d" tabindex="0" role="img" aria-label="Seçtiğiniz salonun üç boyutlu görünümü"></canvas>
+          <span class="view-hint" aria-hidden="true"><svg><use href="#i-drag"/></svg>Sürükleyerek çevirin</span>
+          <div class="daynight" role="group" aria-label="Işık">
+            <button type="button" aria-pressed="false" data-ev="0"><svg aria-hidden="true"><use href="#i-sun"/></svg>Gündüz</button>
+            <button type="button" aria-pressed="true" data-ev="1"><svg aria-hidden="true"><use href="#i-moon"/></svg>Akşam</button>
+          </div>
+          <p class="view-loading" aria-hidden="true">3D salon hazırlanıyor</p>
+        </figure>
+        <div class="mood" aria-label="Seçtiğiniz paletin renkleri"><span class="mood-l">Palet</span><ul id="mood"></ul></div>
+      </div>
+      <form class="des-form" id="des-form">
+        <fieldset>
+          <legend>Stil</legend>
+          <div class="chips chips--style" id="f-style">
+            <label><input type="radio" name="style" value="sicak" checked><span><i class="pal pal-sicak"></i>Sıcak minimal</span></label>
+            <label><input type="radio" name="style" value="japandi"><span><i class="pal pal-japandi"></i>Japandi</span></label>
+            <label><input type="radio" name="style" value="luks"><span><i class="pal pal-luks"></i>Modern lüks</span></label>
+            <label><input type="radio" name="style" value="toprak"><span><i class="pal pal-toprak"></i>Toprak &amp; kil</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Duvar detayı</legend>
+          <div class="chips">
+            <label><input type="radio" name="feature" value="kemer" checked><span>Kemerli niş</span></label>
+            <label><input type="radio" name="feature" value="cita"><span>Ahşap çıta</span></label>
+            <label><input type="radio" name="feature" value="mermer"><span>Mermer panel</span></label>
+            <label><input type="radio" name="feature" value="sade"><span>Sade sıva</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Zemin</legend>
+          <div class="chips">
+            <label><input type="radio" name="floor" value="mese" checked><span><i class="fl fl-mese"></i>Meşe</span></label>
+            <label><input type="radio" name="floor" value="ceviz"><span><i class="fl fl-ceviz"></i>Ceviz</span></label>
+            <label><input type="radio" name="floor" value="traverten"><span><i class="fl fl-traverten"></i>Traverten</span></label>
+            <label><input type="radio" name="floor" value="beton"><span><i class="fl fl-beton"></i>Mikro beton</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Aydınlatma</legend>
+          <div class="chips">
+            <label><input type="radio" name="lamp" value="halka" checked><span>Halka avize</span></label>
+            <label><input type="radio" name="lamp" value="sarkit"><span>Glob sarkıt</span></label>
+            <label><input type="radio" name="lamp" value="lambader"><span>Lambader</span></label>
+          </div>
+          <div class="chips chips--k" role="group" aria-label="Işık rengi">
+            <label><input type="radio" name="kelvin" value="2700" checked><span><i class="k k27"></i>2700 K</span></label>
+            <label><input type="radio" name="kelvin" value="3000"><span><i class="k k30"></i>3000 K</span></label>
+            <label><input type="radio" name="kelvin" value="4000"><span><i class="k k40"></i>4000 K</span></label>
+          </div>
+        </fieldset>
+        <div class="sizes">
+          <div>
+            <label class="lbl" for="d-w"><span>Genişlik</span><output id="o-w">520 cm</output></label>
+            <input type="range" id="d-w" name="W" min="380" max="700" step="10" value="520">
+          </div>
+          <div>
+            <label class="lbl" for="d-d"><span>Derinlik</span><output id="o-d">420 cm</output></label>
+            <input type="range" id="d-d" name="D" min="320" max="600" step="10" value="420">
+          </div>
+        </div>
+        <dl class="spec" id="des-spec"></dl>
+        <div class="send">
+          <button class="btn btn--ink" type="button" id="des-send"><svg aria-hidden="true"><use href="#i-ig"/></svg>Bu tasarımı Instagram’dan gönder</button>
+          <p class="small" id="des-note">Seçimleriniz panoya kopyalanır ve Instagram mesajı açılır; yapıştırıp gönderin.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== contact ===== -->
+  <section class="contact dark wrap" id="iletisim" aria-labelledby="ct-h">
+    <div class="ct-grid">
+      <div>
+        <p class="eyebrow">İletişim</p>
+        <h2 id="ct-h">Mekânınızı <em>konuşalım.</em></h2>
+        <p class="ct-lede">Birkaç satır yazın: nerede, ne kadar büyük, nasıl bir his. İlk görüşmede ölçüyü ve yönü birlikte belirleriz.</p>
+        <a class="ig-big" href="https://www.instagram.com/canmimarlik_studio/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg><span><small>Instagram</small>@canmimarlik_studio</span></a>
+      </div>
+      <form class="form" id="ct-form" novalidate>
+        <div class="row">
+          <div class="field"><label for="ct-name">Ad soyad</label><input id="ct-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="ct-city">Şehir / ilçe</label><input id="ct-city" name="city" autocomplete="address-level2"></div>
+        </div>
+        <fieldset>
+          <legend>Mekân</legend>
+          <div class="chips">
+            <label><input type="checkbox" name="kind" value="Salon" checked><span>Salon</span></label>
+            <label><input type="checkbox" name="kind" value="Mutfak"><span>Mutfak</span></label>
+            <label><input type="checkbox" name="kind" value="Banyo"><span>Banyo</span></label>
+            <label><input type="checkbox" name="kind" value="Yatak odası"><span>Yatak odası</span></label>
+            <label><input type="checkbox" name="kind" value="Ofis / ticari"><span>Ofis / ticari</span></label>
+            <label><input type="checkbox" name="kind" value="Komple daire"><span>Komple daire</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Hizmet</legend>
+          <div class="chips">
+            <label><input type="radio" name="svc" value="Konsept + 3D görsel" checked><span>Konsept + 3D</span></label>
+            <label><input type="radio" name="svc" value="Teknik çizim / uygulama projesi"><span>Teknik çizim</span></label>
+            <label><input type="radio" name="svc" value="Tadilat / yenileme"><span>Tadilat / yenileme</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="ct-note">Not</label><textarea id="ct-note" name="note" placeholder="Metrekare, tarih, beğendiğiniz bir proje…"></textarea></div>
+        <p class="err" id="ct-err" role="alert"></p>
+        <button class="btn btn--warm" type="button" id="ct-send"><svg aria-hidden="true"><use href="#i-ig"/></svg>Mesajı kopyala, Instagram’da aç</button>
+        <p class="small" id="ct-note2">Mesajınız panoya kopyalanır ve @canmimarlik_studio sohbeti açılır; yapıştırıp gönderin.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p class="big">Her mekân, doğru planlanmış bir <em>fikirle başlar.</em></p>
+  <div class="foot-row">
+    <span class="foot-brand"><svg aria-hidden="true"><use href="#mark"/></svg>Can Mimarlık · İç Mimarlık &amp; Tasarım</span>
+    <a href="https://www.instagram.com/canmimarlik_studio/" target="_blank" rel="noopener">Instagram · @canmimarlik_studio</a>
+    <a href="#film">Başa dön ↑</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/site.js?v=3"></script>
+<script src="js/film.js?v=3"></script>
+<script type="module" src="js/studio.js?v=3"></script>
+</body>
+</html>

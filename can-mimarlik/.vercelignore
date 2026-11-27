@@ -1,0 +1,9 @@
+# Only the static site is deployed; tools, notes and image sources stay in the repo.
+tools/
+gemini/
+instagram-raw/
+README.md
+GEMINI.md
+.github/
+.env*
+.vercel
