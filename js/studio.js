@@ -1,4 +1,4 @@
-// Arqli: "Mekânını tasarla". The visitor picks a style, a wall detail, a floor, a light and the room
+// Akçe: "Mekânını tasarla". The visitor picks a style, a wall detail, a floor, a light and the room
 // size; the room from js/room.js is rebuilt in 3D with those choices. Drag (or arrow keys on the
 // focused view) turns it; day / evening switches the light. The result goes to Instagram as a message.
 import * as THREE from 'three';
@@ -34,13 +34,13 @@ function summary(c) {
   ];
   spec.replaceChildren(...rows.map(([k, v]) => { const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; d.append(dt, dd); return d; }));
   mood.replaceChildren(...[P.wall, P.wood, P.fabric, P.accent, P.stone, P.metal].map(col => { const li = document.createElement('li'); li.style.background = col; li.title = col; return li; }));
-  return ['Merhaba Arqli, sitenizdeki tasarım aracında bir salon kurdum:',
+  return ['Merhaba Akçe, sitenizdeki tasarım aracında bir salon kurdum:',
     ...rows.map(([k, v]) => `${k}: ${v}`),
     `Ölçü: ${Math.round(c.W * 100)} × ${Math.round(c.D * 100)} cm`,
     'Bu yönde bir proje için görüşmek isterim.'].join('\n');
 }
 let cfg = readCfg(), message = summary(cfg);
-document.getElementById('des-send').addEventListener('click', () => window.Arqli?.copyAndOpen(message));
+document.getElementById('des-send').addEventListener('click', () => window.Akçe?.copyAndOpen(message));
 
 // ---------- 3D, set up when the section comes near ----------
 let three = null;

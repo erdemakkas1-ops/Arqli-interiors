@@ -1,7 +1,7 @@
-// Arqli: header and menu, reveals, the pinned project reel, the process line, the contact form.
+// Akçe: header and menu, reveals, the pinned project reel, the process line, the contact form.
 // The scroll film is js/film.js, the configurator js/studio.js (both modules).
 (() => {
-  const IG = 'arqli.interiors';
+  const IG = 'akcemimarlik';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const live = document.documentElement.classList.contains('live-film');
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -95,7 +95,7 @@
     window.open(`https://ig.me/m/${IG}`, '_blank', 'noopener');
     say(ok ? 'Mesaj kopyalandı. Instagram sohbetine yapıştırıp gönderin.' : 'Instagram açıldı. Mesajınızı yazıp gönderin.');
   }
-  window.Arqli = { copyAndOpen, say };
+  window.Akçe = { copyAndOpen, say };
 
   // ---------- contact form ----------
   const form = $('#ct-form'), err = $('#ct-err');
@@ -105,7 +105,7 @@
     if (!f.get('name').trim()) { name.setAttribute('aria-invalid', 'true'); err.textContent = 'Adınızı yazın, size nasıl hitap edeceğimizi bilelim.'; name.focus(); return; }
     err.textContent = '';
     const kinds = f.getAll('kind');
-    const msg = ['Merhaba Arqli, web sitenizden yazıyorum.',
+    const msg = ['Merhaba Akçe, web sitenizden yazıyorum.',
       `Ad: ${f.get('name').trim()}`,
       f.get('city').trim() && `Yer: ${f.get('city').trim()}`,
       kinds.length && `Mekân: ${kinds.join(', ')}`,
