@@ -8,6 +8,7 @@ Her klasör tek başına yayınlanabilir statik site (`tadilat/` hariç build ge
 | `mimarlik/` | İç mimarlık / mimarlık | Scroll filmi + 3D "Mekânını tasarla" |
 | `mutfak-mobilya/` | Mutfak, banyo, mobilya | Scroll filmi + mutfak planlayıcı (WhatsApp) |
 | `tadilat/` | Tadilat, boya, mantolama | Astro (TR + EN): `npm ci && npm run build`, çıktı `dist/`. Önce/sonra karşılaştırma ve scroll filmi |
+| `insaat/` | İnşaat / gayrimenkul projesi | Next.js, 3D bina (kat seçimi, kat planı, ödeme planı, randevu). `NEXT_PUBLIC_BASE_PATH=/repo-adı npm run build` → `out/` |
 | `celik-yapi/` | Çelik merdiven / çelik yapı | 4 sayfa: ana sayfa, çelik yapı, çatılar, mühendislik + merdiven tasarlayıcı |
 
 Önizleme: `python3 -m http.server 5540` (klasörün içinde).
