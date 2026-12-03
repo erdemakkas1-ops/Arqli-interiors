@@ -1,12 +1,13 @@
 # Anonim demo şablonları
 
 Müşteriye "yeni demo hazırlamadan" gönderilecek, hiçbir müşteriye ait bilgi taşımayan hazır tasarımlar.
-Her klasör tek başına yayınlanabilir statik site (build yok). Yeni repoya klasörün **içeriğini** kopyalayın.
+Her klasör tek başına yayınlanabilir statik site (`tadilat/` hariç build gerekir). Yeni repoya klasörün **içeriğini** kopyalayın.
 
 | Klasör | Sektör | Not |
 |---|---|---|
 | `mimarlik/` | İç mimarlık / mimarlık | Scroll filmi + 3D "Mekânını tasarla" |
 | `mutfak-mobilya/` | Mutfak, banyo, mobilya | Scroll filmi + mutfak planlayıcı (WhatsApp) |
+| `tadilat/` | Tadilat, boya, mantolama | Astro (TR + EN): `npm ci && npm run build`, çıktı `dist/`. Önce/sonra karşılaştırma ve scroll filmi |
 | `celik-yapi/` | Çelik merdiven / çelik yapı | 4 sayfa: ana sayfa, çelik yapı, çatılar, mühendislik + merdiven tasarlayıcı |
 
 Önizleme: `python3 -m http.server 5540` (klasörün içinde).

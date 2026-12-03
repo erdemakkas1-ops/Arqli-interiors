@@ -1,0 +1,45 @@
+---
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/fraunces/opsz-italic.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import '../styles/global.css';
+import { copy, type Lang } from '../content';
+import { img } from '../images';
+import { url, primaryUrl } from '../url';
+import { getImage } from 'astro:assets';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+
+const ogImage = await getImage({ src: img['demo-og'], width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
+const hreflang = (p: string) => primaryUrl(url(p));
+// Demo build: the business is fictional, so no LocalBusiness structured data and no indexing.
+---
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="theme-color" content="#f3efe6" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate" hreflang="tr" href={hreflang('/')} />
+    <link rel="alternate" hreflang="en" href={hreflang('/en/')} />
+    <link rel="alternate" hreflang="x-default" href={hreflang('/')} />
+    <link rel="canonical" href={primaryUrl(Astro.url.pathname)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:image" content={abs(ogImage.src)} />
+    <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_GB'} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <slot />
+  </body>
+</html>
