@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LsXVJKzy9AFGn5WcKvH6h0zLUfVeDgG+D6ZHI8PV1JQ=' 'sha256-2/LPHbhirVUkWorJIDr1JcQFIyjS/3GjSki6yLPxSSE='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Örnek Mutfak ve Banyo</title>
+<meta name="description" content="Örnek Mutfak ve Banyo, Kırklareli. Mutfağınızı yerinde ölçer, kendi atölyemizde üretir ve kendi ekibimizle kurarız. Banyo, TV ünitesi ve özel ölçü mobilya.">
+<meta name="theme-color" content="#141412">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Örnek Mutfak ve Banyo · Tasarımdan üretime, uygulamadan teslime">
+<meta property="og:description" content="Ölçü, üretim ve montaj tek ekipten.">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // before the first paint: reveals and the scroll film are set up only with JS and motion allowed
+  document.documentElement.classList.add('js');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]still\b/.test(location.search)) document.documentElement.classList.add('live-film');
+</script>
+<!-- three.js r180 and its addons, served from js/vendor; loaded by js/plan.js after the page -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "./js/vendor/three.module.min.js",
+    "three/addons/environments/RoomEnvironment.js": "./js/vendor/RoomEnvironment.js",
+    "three/addons/geometries/RoundedBoxGeometry.js": "./js/vendor/RoundedBoxGeometry.js",
+    "three/addons/": "./js/vendor/addons/"
+  }
+}
+</script>
+<link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=11">
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true">
+  <!-- neutral placeholder mark: replace with the client logo -->
+  <symbol id="mark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#141412"/><circle cx="50" cy="50" r="43" fill="none" stroke="#f1efea" stroke-width="2.4"/><path d="M32 66V38h36v28M32 52h36M50 38v28" fill="none" stroke="#e0a43c" stroke-width="4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1 0-.3-.1-.5-.2Z"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-saw" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M6.3 17.7l2.1-2.1M15.6 8.4l2.1-2.1" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M9 6 3 12l6 6M15 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="top wrap" id="top">
+  <a class="brand" href="#film" aria-label="Örnek Mutfak, sayfa başı">
+    <svg aria-hidden="true"><use href="#mark"/></svg>
+    <span><b>Örnek Mutfak</b><small>Mutfak · Banyo · Mobilya</small></span>
+  </a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü"><span></span></button>
+  <nav class="nav" id="nav" aria-label="Ana menü">
+    <a href="#projeler">Projeler</a>
+    <a href="#isik">Işık</a>
+    <a href="#planla">Mutfağını tasarla</a>
+    <a href="#magazalar">Mağazalar</a>
+    <a class="btn btn--line" href="#iletisim">Ölçü randevusu</a>
+  </nav>
+</header>
+
+<main>
+  <section class="film" id="film" aria-label="Bir mutfağın boş duvardan akşam ışığına hikâyesi">
+    <div class="stage">
+      <div class="frames">
+        <picture class="fr fr-1"><source media="(max-aspect-ratio:4/5)" srcset="img/film/1-olcu-m.webp"><img src="img/film/1-olcu.webp" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+        <picture class="fr fr-2"><source media="(max-aspect-ratio:4/5)" srcset="img/film/2-govde-m.webp"><img src="img/film/2-govde.webp" alt="" width="1920" height="1080"></picture>
+        <picture class="fr fr-3"><source media="(max-aspect-ratio:4/5)" srcset="img/film/3-gunduz-m.webp"><img src="img/film/3-gunduz.webp" alt="" width="1920" height="1080"></picture>
+        <picture class="fr fr-4"><source media="(max-aspect-ratio:4/5)" srcset="img/film/4-aksam-m.webp"><img src="img/film/4-aksam.webp" alt="Akşam ışığında bitmiş mutfak: kulpsuz grej kapaklar, camlı vitrin, mermer desenli tezgah ve ada, dolap altında ve ada altında gizli LED" width="1920" height="1080"></picture>
+        <i class="seam"></i>
+      </div>
+      <div class="scrim"></div>
+      <div class="scrim scrim-intro"></div>
+
+      <div class="intro wrap">
+        <p class="eyebrow">Örnek Mutfak ve Banyo</p>
+        <h1>Tasarımdan üretime, <span>uygulamadan teslime.</span></h1>
+        <p>Mutfağınızı yerinde ölçer, kendi atölyemizde üretir ve kendi ekibimizle kurarız. Banyo, TV ünitesi ve özel ölçü mobilyada da aynı yol.</p>
+        <div class="hint"><i></i>Kaydırın: boş duvardan akşam ışığına</div>
+      </div>
+
+      <ol class="chapters wrap">
+        <li class="chap wrap" data-from="0.3" data-to="2.25">
+          <span class="num">01 / 04</span>
+          <h2>Önce duvarı ölçeriz.</h2>
+          <p>Su, gider ve priz çıkışları yerinde işaretlenir, tezgah hizası lazerle alınır. Mutfak bu ölçüyle çizilir.</p>
+        </li>
+        <li class="chap wrap" data-from="2.45" data-to="4.75">
+          <span class="num">02 / 04</span>
+          <h2>Gövdeler atölyeden gelir.</h2>
+          <p>Ölçünüze göre kesilen gövdeler kendi montaj ekibimizle yerine takılır. Kapaklar ambalajında, son adımı bekler.</p>
+        </li>
+        <li class="chap wrap" data-from="4.95" data-to="8.2">
+          <span class="num">03 / 04</span>
+          <h2>Gündüz sade.</h2>
+          <p>Kapaklar, tezgah ve ada yerine oturur. Kulpsuz mat yüzeyler, camlı vitrin, gizli depolama.</p>
+        </li>
+        <li class="chap wrap" data-from="8.4" data-to="10.9">
+          <span class="num">04 / 04</span>
+          <h2>Akşam sıcak.</h2>
+          <p>Dolap altı, vitrin ve ada altındaki gizli LED’ler yanınca aynı mutfak başka bir yere dönüşür.</p>
+        </li>
+      </ol>
+
+      <!-- data-d / data-m: the point on the desktop (16:9) / phone (9:16) image, as fractions of its width and height -->
+      <div class="tags" aria-hidden="true">
+        <div class="tag" data-d=".325,.585" data-m=".276,.535" data-from="0.6" data-to="2.2"><span>Lazer terazi · tezgah hizası</span></div>
+        <div class="tag" data-d=".4,.69" data-m=".37,.58" data-from="0.9" data-to="2.2"><span>Su ve gider çıkışı</span></div>
+        <div class="tag" data-d=".62,.33" data-m=".78,.405" data-from="6.4" data-to="8.25"><span>Kulpsuz mat kapak</span></div>
+        <div class="tag" data-d=".385,.42" data-m=".355,.475" data-from="6.6" data-to="8.25"><span>Camlı vitrin · ceviz raf</span></div>
+        <div class="tag" data-d=".84,.68" data-m=".86,.6" data-from="6.8" data-to="8.25"><span>Şelale kenarlı ada</span></div>
+        <div class="tag" data-d=".6,.455" data-m=".66,.48" data-from="9.5" data-to="11"><span>Gizli LED · 2700 K</span></div>
+      </div>
+
+      <nav class="rail" aria-label="Film bölümleri">
+        <button type="button" data-go="0.9">Ölçü</button>
+        <button type="button" data-go="3.9">Üretim</button>
+        <button type="button" data-go="7.4">Teslim</button>
+        <button type="button" data-go="10">Işık</button>
+      </nav>
+
+      <div class="end wrap">
+        <h2>Sıradaki mutfak <span>sizinki</span> olsun.</h2>
+        <div class="acts">
+          <a class="btn btn--gold" href="#iletisim">Ölçü randevusu al</a>
+          <a class="btn btn--line" href="#projeler">Projeleri gör</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop wrap" id="atolye" aria-labelledby="shop-h">
+    <div class="shop-grid">
+      <p class="eyebrow rv">Atölye</p>
+      <h2 id="shop-h" class="rv">Ölçüyü alan, üreten ve kuran aynı ekip.</h2>
+      <p class="lede rv">Biz, <strong>yıllardır</strong> mutfak, banyo ve özel ölçü mobilya üretiyor. Ölçüyü biz alırız, gövdeyi atölyemizde keseriz, montajı kendi ekibimiz yapar. İş el değiştirmediği için çizimde konuşulan detay, teslimde de yerinde olur.</p>
+      <dl class="facts rv">
+        <div><dt>Mağaza</dt><dd>Şehir merkezi</dd></div>
+        <div><dt>Atölye</dt><dd>Sanayi bölgesi</dd></div>
+        <div><dt>İşler</dt><dd>Mutfak, banyo, TV ünitesi, oda</dd></div>
+        <div><dt>İlk adım</dt><dd>Yerinde ölçü ve çizim</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="projects wrap" id="projeler" aria-labelledby="proj-h">
+    <div class="proj-head">
+      <div>
+        <p class="eyebrow">Projeler</p>
+        <h2 id="proj-h">Teslim ettiğimiz işler.</h2>
+      </div>
+      <p>Örnek proje kartları. Gerçek teslimlerle değiştirilecek.</p>
+    </div>
+        <div class="grid" id="proj-grid">
+      <figure class="card" data-k="mutfak">
+        <div class="ph"><img src="img/film/3-gunduz.webp" width="640" height="360" loading="lazy" alt="Gündüz ışığında açık mutfak"></div>
+        <figcaption><span class="meta"><span>Mutfak</span><time datetime="2026-01">Örnek</time></span><h3>Gündüz ışığında açık mutfak</h3><p>Ada tezgah, gizli depolama ve ölçüye özel dolaplar.</p></figcaption>
+      </figure>
+      <figure class="card" data-k="mutfak">
+        <div class="ph"><img src="img/film/4-aksam.webp" width="640" height="360" loading="lazy" alt="Akşam ışığında aynı mutfak"></div>
+        <figcaption><span class="meta"><span>Mutfak</span><time datetime="2026-01">Örnek</time></span><h3>Akşam ışığında aynı mutfak</h3><p>Dolap altı ve tavan nişinde gizli LED, 2700 K.</p></figcaption>
+      </figure>
+      <figure class="card" data-k="mutfak">
+        <div class="ph"><img src="img/film/2-govde.webp" width="640" height="360" loading="lazy" alt="Gövde montajı"></div>
+        <figcaption><span class="meta"><span>Üretim</span><time datetime="2026-01">Örnek</time></span><h3>Gövde montajı</h3><p>Atölyede kesilen gövdeler yerinde kurulur.</p></figcaption>
+      </figure>
+      <figure class="card" data-k="mutfak">
+        <div class="ph"><img src="img/film/1-olcu.webp" width="640" height="360" loading="lazy" alt="Yerinde ölçü"></div>
+        <figcaption><span class="meta"><span>Ölçü</span><time datetime="2026-01">Örnek</time></span><h3>Yerinde ölçü</h3><p>Duvarlar ve tesisat çıkışları lazerle ölçülür, çizim buna göre yapılır.</p></figcaption>
+      </figure>
+    </div>
+    <p class="proj-foot">Örnek görseller, gerçek projelerle değiştirilecek.</p>
+  </section>
+
+  <section class="light dark wrap" id="isik" aria-labelledby="light-h">
+    <div class="light-grid">
+      <div>
+        <p class="eyebrow">Işık</p>
+        <h2 id="light-h">Gündüz sade, <span>akşam sıcak.</span></h2>
+        <blockquote>Bir mekânı sadece mobilya değil, doğru ışık tamamlar.<cite>Örnek Mutfak</cite></blockquote>
+        <ul class="leds">
+          <li>Dolap altı, tezgahı aydınlatan şerit <b>2700 K</b></li>
+          <li>Vitrin içi, raf başına <b>2700 K</b></li>
+          <li>Ada altı, zemine vuran ışık <b>2700 K</b></li>
+          <li>Tavan nişi ve spotlar <b>3000 K</b></li>
+        </ul>
+      </div>
+      <div>
+        <figure class="compare" id="compare">
+          <picture><source media="(max-width:600px)" srcset="img/film/3-gunduz-m.webp"><img src="img/film/3-gunduz.webp" width="1920" height="1080" loading="lazy" alt="Mutfak gündüz ışığında"></picture>
+          <picture><source media="(max-width:600px)" srcset="img/film/4-aksam-m.webp"><img class="eve" src="img/film/4-aksam.webp" width="1920" height="1080" loading="lazy" alt="Aynı mutfak akşam, gizli LED’ler yanık"></picture>
+          <span class="lab d">Gündüz</span><span class="lab e">Akşam</span>
+          <i class="line"></i>
+          <input type="range" id="cmp" min="0" max="100" value="50" aria-label="Gündüz ve akşam arasında kaydırın">
+          <span class="knob"><svg aria-hidden="true"><use href="#i-drag"/></svg></span>
+        </figure>
+        <p class="compare-cap">Kaydırarak karşılaştırın · Görselleştirme, açılıştaki mutfak</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="plan wrap" id="planla" aria-labelledby="plan-h">
+    <div class="plan-head">
+      <div>
+        <p class="eyebrow">Mutfağını tasarla</p>
+        <h2 id="plan-h">Duvarınızın ölçüsüyle, üç boyutlu.</h2>
+      </div>
+      <p>Mutfak tipini ve duvar uzunluklarını girin, kapak rengini seçin; mutfağınız 3D olarak kurulur, tezgah uzunluğu ve modül sayısı hemen çıkar. Sonucu WhatsApp’tan gönderin, kesin ölçüyü yerinde alalım.</p>
+    </div>
+    <div class="plan-body">
+      <div class="plan-stage">
+        <figure class="sheet">
+          <svg id="plan-svg" viewBox="0 0 800 600" role="img" aria-labelledby="plan-cap"></svg>
+          <canvas id="k3d" tabindex="0" role="img" aria-labelledby="plan-cap"></canvas>
+          <div class="k3d-tags" aria-hidden="true"></div>
+          <span class="k3d-hint" aria-hidden="true"><svg><use href="#i-drag"/></svg>Sürükleyerek çevirin</span>
+        </figure>
+        <p class="sheet-cap"><span id="plan-cap">Üstten plan</span><span>Ölçüler cm · ön fikir içindir</span></p>
+        <ul class="board" aria-label="Seçimleriniz">
+          <li><span class="sw door" id="sw-door"></span><b>Kapak</b><span class="v" id="v-door"></span></li>
+          <li><span class="sw" id="sw-top"></span><b>Tezgah</b><span class="v" id="v-top"></span></li>
+          <li><span class="sw" id="sw-led"></span><b>Işık</b><span class="v" id="v-led"></span></li>
+        </ul>
+      </div>
+      <form class="plan-form" id="plan-form">
+        <fieldset>
+          <legend>Mutfak tipi</legend>
+          <div class="chips">
+            <label><input type="radio" name="tip" value="duz"><span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 4h18v5H2z" fill="currentColor"/></svg>Düz</span></label>
+            <label><input type="radio" name="tip" value="l" checked><span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 4h18v5H7v10H2z" fill="currentColor"/></svg>L</span></label>
+            <label><input type="radio" name="tip" value="u"><span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 4h18v15h-5V9H7v10H2z" fill="currentColor"/></svg>U</span></label>
+          </div>
+        </fieldset>
+        <div>
+          <label class="lbl" for="w-a"><span>Ana duvar (A)</span><output id="o-a">360 cm</output></label>
+          <input type="range" id="w-a" name="a" min="180" max="600" step="10" value="360">
+        </div>
+        <div id="row-b">
+          <label class="lbl" for="w-b"><span>Sol duvar (B)</span><output id="o-b">240 cm</output></label>
+          <input type="range" id="w-b" name="b" min="120" max="420" step="10" value="240">
+        </div>
+        <div id="row-c">
+          <label class="lbl" for="w-c"><span>Sağ duvar (C)</span><output id="o-c">240 cm</output></label>
+          <input type="range" id="w-c" name="c" min="120" max="420" step="10" value="240">
+        </div>
+        <fieldset>
+          <legend>Ada</legend>
+          <div class="chips">
+            <label><input type="radio" name="ada" value="1" checked><span>Ada olsun</span></label>
+            <label><input type="radio" name="ada" value="0"><span>Ada yok</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Kapak</legend>
+          <div class="chips">
+            <label><input type="radio" name="kapak" value="kulpsuz" checked><span>Kulpsuz mat</span></label>
+            <label><input type="radio" name="kapak" value="klasik"><span>Klasik çerçeveli</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Renk</legend>
+          <div class="chips">
+            <label><input type="radio" name="renk" value="grej" checked><span><i class="sw-grej"></i>Grej</span></label>
+            <label><input type="radio" name="renk" value="krem"><span><i class="sw-krem"></i>Krem</span></label>
+            <label><input type="radio" name="renk" value="beyaz"><span><i class="sw-beyaz"></i>Beyaz</span></label>
+            <label><input type="radio" name="renk" value="gri"><span><i class="sw-gri"></i>Gri</span></label>
+            <label><input type="radio" name="renk" value="antrasit"><span><i class="sw-antrasit"></i>Antrasit</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Gizli LED</legend>
+          <div class="chips">
+            <label><input type="radio" name="led" value="1" checked><span>Dolap altı ve ada altı</span></label>
+            <label><input type="radio" name="led" value="0"><span>İstemiyorum</span></label>
+          </div>
+        </fieldset>
+        <dl class="spec" id="plan-spec"></dl>
+        <a class="btn btn--ink" id="plan-send" href="https://wa.me/900000000000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Bu plan için teklif al</a>
+        <p class="small">WhatsApp’ta seçimlerinizi içeren bir mesaj açılır; göndermeden önce düzenleyebilirsiniz.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="stores wrap" id="magazalar" aria-labelledby="stores-h">
+    <p class="eyebrow">Mağazalar</p>
+    <h2 id="stores-h">Numuneleri yerinde görün.</h2>
+    <div class="store-list">
+      <article class="store">
+        <span class="pin" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>
+        <div><span class="kind">Mağaza</span><h3>Merkez</h3></div>
+        <address>Örnek Mah., Örnek Cd. No:1<br>00000 İlçe, İl</address>
+        <div class="acts">
+          <a class="btn btn--ink" href="#iletisim" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Yol tarifi</a>
+          <a class="btn" href="tel:+900000000000"><svg aria-hidden="true"><use href="#i-tel"/></svg>0000 000 00 00</a>
+        </div>
+      </article>
+      <article class="store">
+        <span class="pin" aria-hidden="true"><svg><use href="#i-saw"/></svg></span>
+        <div><span class="kind">Atölye</span><h3>Sanayi</h3></div>
+        <address>Örnek Sanayi Sitesi, No:2<br>İlçe, İl</address>
+        <div class="acts">
+          <a class="btn btn--ink" href="#iletisim" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Yol tarifi</a>
+          <a class="btn" href="tel:+900000000000"><svg aria-hidden="true"><use href="#i-tel"/></svg>0000 000 00 00</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact wrap" id="iletisim" aria-labelledby="ct-h">
+    <div class="ct-grid">
+      <div>
+        <p class="eyebrow">İletişim</p>
+        <h2 id="ct-h">Ölçü için bir gün belirleyelim.</h2>
+        <div class="phones">
+          <small>Cep · WhatsApp</small>
+          <a href="tel:+900000000000">0000 000 00 00</a>
+          <small>Mağaza</small>
+          <a href="tel:+900000000000">0000 000 00 00</a>
+          <small>E-posta</small>
+          <a href="mailto:info@ornek.com">info@ornek.com</a>
+        </div>
+        <ol class="steps">
+          <li><span><b>Ölçü.</b> Evinize gelir, duvarları ve tesisat çıkışlarını ölçeriz.</span></li>
+          <li><span><b>Çizim.</b> Yerleşimi, kapak rengini ve tezgahı birlikte seçeriz.</span></li>
+          <li><span><b>Üretim.</b> Gövde ve kapaklar atölyemizde ölçünüze göre kesilir.</span></li>
+          <li><span><b>Montaj ve teslim.</b> Kendi ekibimizle kurar, ışığı yakıp teslim ederiz.</span></li>
+        </ol>
+      </div>
+      <form class="form" id="ct-form" novalidate>
+        <div class="row">
+          <div class="field"><label for="ct-name">Ad soyad</label><input id="ct-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="ct-tel">Telefon</label><input id="ct-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required></div>
+        </div>
+        <div class="field"><label for="ct-where">İlçe / mahalle</label><input id="ct-where" name="where" placeholder="Örn. ilçe adı"></div>
+        <fieldset>
+          <legend>Ne yaptırmak istiyorsunuz?</legend>
+          <div class="chips chips--gap">
+            <label><input type="checkbox" name="need" value="Mutfak" checked><span>Mutfak</span></label>
+            <label><input type="checkbox" name="need" value="Banyo"><span>Banyo</span></label>
+            <label><input type="checkbox" name="need" value="TV ünitesi"><span>TV ünitesi</span></label>
+            <label><input type="checkbox" name="need" value="Gardırop / oda"><span>Gardırop / oda</span></label>
+            <label><input type="checkbox" name="need" value="Kurumsal"><span>Kurumsal</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="ct-note">Not</label><textarea id="ct-note" name="note" placeholder="Oda ölçüsü, istediğiniz tarih, beğendiğiniz bir proje…"></textarea></div>
+        <p class="err" id="ct-err" role="alert"></p>
+        <a class="btn btn--ink" id="ct-send" href="https://wa.me/900000000000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp’tan gönder</a>
+        <p class="small">Mesaj WhatsApp’ta sizin hesabınızdan açılır; göndermeden önce düzenleyebilirsiniz.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p class="big">Tasarımdan üretime, <span>uygulamadan teslime.</span></p>
+  <div class="foot-row">
+    <span>Örnek Mutfak ve Banyo</span>
+    <a href="#film">Başa dön ↑</a>
+  </div>
+</footer>
+
+<div class="quick hide" id="quick">
+  <a class="wa" href="https://wa.me/900000000000?text=Merhaba%2C%20web%20sitenizden%20ula%C5%9F%C4%B1yorum." target="_blank" rel="noopener" aria-label="WhatsApp ile yazın"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+  <a href="tel:+900000000000" aria-label="Arayın: 0000 000 00 00"><svg aria-hidden="true"><use href="#i-tel"/></svg></a>
+</div>
+
+<script src="js/site.js?v=12"></script>
+<script src="js/plan.js?v=11"></script>
+</body>
+</html>
