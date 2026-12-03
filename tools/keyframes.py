@@ -1,5 +1,4 @@
-"""Write the film frames from the Gemini originals in gemini/ (kept out of git) to img/film/, and the
-share image img/og.jpg from the evening frame.
+"""Write the film frames from the Gemini originals in gemini/ (kept out of git) to img/film/.
 
   python3 tools/keyframes.py
 
@@ -60,10 +59,6 @@ def main():
         im = align(Image.open(src).convert("RGB"), cx, top, floor, sx)
         im.save(os.path.join(OUT, name + ".webp"), "WEBP", quality=88, method=6)
         print(name, im.size)
-    eve = Image.open(os.path.join(OUT, "4-aksam.webp"))
-    w, h = eve.size
-    ch = round(w * 630 / 1200)
-    eve.crop((0, (h - ch) // 2, w, (h - ch) // 2 + ch)).resize((1200, 630), Image.LANCZOS).save(os.path.join(ROOT, "img", "og.jpg"), "JPEG", quality=86, optimize=True, progressive=True)
 
 
 if __name__ == "__main__":

@@ -1,10 +1,9 @@
-// Arqli: the scroll film. Four Gemini frames of one living room from one camera (img/film/; *-m are
-// the 9:16 versions for tall screens),
-// scrubbed over film seconds 0–12:
-//   0–2.4   Plan     the architect's sketch
-//   2.4–3.9 → Doku   colour wipes in from left to right behind a warm line: the finished surfaces
-//   5.3–6.6 → Mobilya the furniture fades in
-//   8.4–9.9 → Işık   the evening frame fades in, LEDs and the ring light on
+// Van Mobilya Montaj: the scroll film. Four frames of one room from one camera (img/film/; *-m are
+// the 9:16 versions for tall screens), scrubbed over film seconds 0–12:
+//   0–2.4   Ölçü      the sketch of the room
+//   2.4–3.9 → Hazırlık the finished surfaces wipe in from left to right behind a warm line
+//   5.3–6.6 → Montaj   the furniture fades in
+//   8.4–9.9 → Teslim   the evening frame fades in
 // html.live-film is set in the <head>; without it the section shows the evening frame and the chapters as text.
 (() => {
   const film = document.getElementById('film');

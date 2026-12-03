@@ -2,230 +2,220 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6rj5h/11RW1jXs0+r4oFTwr67CrnoXK44RvliDZuAdI=' 'sha256-WRiQfQH3s+M++OCYB3KlV5MInC1+1pIVkuUUBpCwoKM='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6rj5h/11RW1jXs0+r4oFTwr67CrnoXK44RvliDZuAdI='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Akçe Mimarlık · İç Mimarlık Stüdyosu</title>
-<meta name="description" content="Akçe Mimarlık: konut, ofis ve kafe için iç mimari konsept, 3D görselleştirme ve uygulama projesi. Bir çizgiyle başlar, bir yaşam olur.">
-<meta name="theme-color" content="#1b1916">
+<title>Van Mobilya Montaj · Aynı Gün Mobilya Kurulumu</title>
+<meta name="description" content="Van Mobilya Montaj: Van ve çevre illerde aynı gün mobilya kurulumu, söküm-takım, TV ünitesi, mutfak dolabı, vestiyer ve ev taşıma. Montaj işini ustasına bırakın.">
+<meta name="theme-color" content="#111827">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
-<meta property="og:title" content="Akçe Mimarlık · Bir çizgiyle başlar, bir yaşam olur">
-<meta property="og:description" content="İç mimari konsept, 3D görselleştirme ve uygulama projesi. Konut · Ofis · Kafe.">
-<meta property="og:image" content="https://erdemakkas1-ops.github.io/Arqli-interiors/img/og.jpg">
-<meta property="og:url" content="https://erdemakkas1-ops.github.io/Arqli-interiors/">
-<link rel="canonical" href="https://erdemakkas1-ops.github.io/Arqli-interiors/">
+<meta property="og:title" content="Van Mobilya Montaj · Montaj işini ustasına bırakın">
+<meta property="og:description" content="Van ve çevre illerde aynı gün kurulum. Temiz, titiz, uygun fiyatlı mobilya montajı.">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <script>
   // before the first paint: the scroll film and reveals run only with JS and motion allowed
   document.documentElement.classList.add('js');
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]still\b/.test(location.search)) document.documentElement.classList.add('live-film');
 </script>
-<script type="importmap">
-{
-  "imports": {
-    "three": "./js/vendor/three.module.min.js",
-    "three/addons/environments/RoomEnvironment.js": "./js/vendor/RoomEnvironment.js",
-    "three/addons/geometries/RoundedBoxGeometry.js": "./js/vendor/RoundedBoxGeometry.js"
-  }
-}
-</script>
 <link rel="preload" href="img/film/1-plan.webp" as="image" fetchpriority="high" media="(min-aspect-ratio:4/5)">
 <link rel="preload" href="img/film/1-plan-m.webp" as="image" fetchpriority="high" media="(max-aspect-ratio:4/5)">
 <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=7">
+<link rel="stylesheet" href="css/site.css?v=8">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Akçe Mimarlık",
-  "description": "İç mimarlık ve mimari tasarım stüdyosu: konsept, 3D görselleştirme ve uygulama projesi.",
-  "sameAs": ["https://www.instagram.com/akcemimarlik/"],
-  "founder": [{"@type": "Person", "sameAs": "https://www.instagram.com/ozgeeralpp/"}, {"@type": "Person", "sameAs": "https://www.instagram.com/mina_gurkan/"}]
+  "@type": "LocalBusiness",
+  "name": "Van Mobilya Montaj",
+  "description": "Van ve çevre illerde mobilya montajı, söküm-takım, TV ünitesi, mutfak dolabı, vestiyer ve ev taşıma.",
+  "telephone": "+905304507565",
+  "areaServed": "Van",
+  "sameAs": ["https://www.instagram.com/vanmobilyamontaj/"]
 }
 </script>
 </head>
 <body>
 <svg class="sprite" width="0" height="0" aria-hidden="true">
-  <!-- the Akçe mark: a gable in outline, a dark tower and a hatched block, "ai" signed underneath -->
+  <!-- the mark: a gable in outline over the name -->
   <symbol id="mark" viewBox="0 0 100 100">
-    <circle cx="50" cy="50" r="49" fill="#efebe4"/>
-    <g fill="none" stroke="#2b2926" stroke-width="1.3" stroke-linejoin="round">
-      <path d="M22 62V45l15-10M22 45h15"/>
-      <path d="M58 26l12 7v29M62 35v27M66 37v25M58 26v36"/>
-      <path d="M17 62h62"/>
-    </g>
-    <path d="M37 62V32l21-8v38z" fill="#2b2926"/>
-    <text x="40" y="78" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="13" fill="#2b2926">a<tspan dx="6">i</tspan></text>
-    <path d="M30 77c8 3 22 2 30-1s14-3 18 0" fill="none" stroke="#2b2926" stroke-width=".9" stroke-linecap="round"/>
+    <circle cx="50" cy="50" r="49" fill="#f3eee4"/>
+    <path d="M24 49 50 25l26 24" fill="none" stroke="#111827" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="50" cy="38" r="3.4" fill="#e3ab3c"/>
+    <text x="50" y="71" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="500" font-size="25" letter-spacing="1" fill="#111827">VAN</text>
+    <path d="M31 79h38" stroke="#e3ab3c" stroke-width="3" stroke-linecap="round"/>
   </symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 16V5a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
-  <symbol id="i-drag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M9 6 3 12l6 6M15 6l6 6-6 6"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="1.7"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7L4 20Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 9.5c.4 2.3 2.2 4.1 4.5 4.5l1.3-1.3-1.9-1-.8.8c-.8-.4-1.5-1.1-1.9-1.9l.8-.8-1-1.9Z" fill="currentColor"/></symbol>
+  <!-- line drawings for the reel, one per kind of job -->
+  <symbol id="ill-dolap" viewBox="0 0 355 394"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M40 340h275"/><rect x="78" y="70" width="199" height="262" rx="3"/><path d="M177.5 70v262"/><rect x="90" y="82" width="75" height="238" rx="2"/><rect x="190" y="82" width="75" height="238" rx="2"/><path d="M168 190v34M187 190v34M92 332v8M263 332v8"/></g><rect x="102" y="98" width="51" height="140" rx="2" fill="var(--warm)" opacity=".3"/></symbol>
+  <symbol id="ill-tv" viewBox="0 0 355 394"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M30 340h295"/><rect x="50" y="270" width="255" height="62" rx="3"/><path d="M135 270v62M220 270v62M122 292v14M233 292v14"/><rect x="50" y="90" width="42" height="170" rx="2"/><path d="M50 132h42M50 174h42M50 216h42"/><rect x="263" y="90" width="42" height="170" rx="2"/><path d="M263 132h42M263 174h42M263 216h42"/><rect x="106" y="112" width="143" height="86" rx="3"/><rect x="106" y="226" width="143" height="9" rx="2"/></g><rect x="110" y="116" width="135" height="78" rx="2" fill="var(--warm)" opacity=".3"/></symbol>
+  <symbol id="ill-mutfak" viewBox="0 0 355 394"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M30 340h295"/><rect x="40" y="70" width="275" height="100" rx="3"/><path d="M109 70v100M178 70v100M247 70v100M96 142v16M122 142v16M165 142v16M191 142v16M234 142v16M260 142v16"/><rect x="34" y="226" width="287" height="14" rx="2"/><rect x="40" y="240" width="275" height="92" rx="3"/><path d="M109 240v92M178 240v92M247 240v92M96 256v14M122 256v14M165 256v14M191 256v14M234 256v14M260 256v14"/><path d="M230 226v-24q0-8 8-8h12"/></g><rect x="40" y="240" width="69" height="92" fill="var(--warm)" opacity=".22"/></symbol>
+  <symbol id="ill-yatak" viewBox="0 0 355 394"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 340h327"/><rect x="70" y="120" width="215" height="110" rx="8"/><rect x="60" y="230" width="235" height="60" rx="6"/><rect x="90" y="190" width="70" height="36" rx="10"/><rect x="195" y="190" width="70" height="36" rx="10"/><path d="M60 262h235M72 290v50M283 290v50"/><rect x="18" y="246" width="34" height="64" rx="2"/><path d="M26 310v30M44 310v30M35 246v-34M25 212h20l-4-20H29z"/><rect x="303" y="246" width="34" height="64" rx="2"/><path d="M311 310v30M329 310v30M320 246v-34M310 212h20l-4-20h-12z"/></g><rect x="62" y="262" width="231" height="26" rx="4" fill="var(--warm)" opacity=".3"/></symbol>
+  <symbol id="ill-koltuk" viewBox="0 0 355 394"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M20 312h315"/><rect x="62" y="150" width="231" height="90" rx="16"/><rect x="45" y="215" width="265" height="60" rx="12"/><rect x="28" y="185" width="42" height="100" rx="14"/><rect x="285" y="185" width="42" height="100" rx="14"/><path d="M177 150v65M60 285v27M295 285v27"/><rect x="112" y="334" width="131" height="10" rx="3"/></g><rect x="82" y="162" width="50" height="50" rx="10" fill="var(--warm)" opacity=".35"/></symbol>
+  <symbol id="ill-tasima" viewBox="0 0 355 394"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M30 332h295"/><rect x="60" y="232" width="120" height="100"/><rect x="108" y="232" width="24" height="34"/><rect x="185" y="252" width="100" height="80"/><path d="M185 272h100"/><rect x="92" y="142" width="100" height="90"/><path d="M92 164h100"/><g transform="rotate(35 262 150)"><rect x="248" y="62" width="28" height="52" rx="7"/><path d="M262 114v70"/></g></g></symbol>
 </svg>
 
 <header class="top wrap" id="top">
-  <a class="brand" href="#film" aria-label="Akçe Mimarlık, sayfa başı">
+  <a class="brand" href="#film" aria-label="Van Mobilya Montaj, sayfa başı">
     <svg aria-hidden="true"><use href="#mark"/></svg>
-    <span><b>Akçe</b><small>Mimarlık</small></span>
+    <span><b>Van</b><small>Mobilya Montaj</small></span>
   </a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü"><span></span></button>
   <nav class="nav" id="nav" aria-label="Ana menü">
-    <a href="#studyo">Stüdyo</a>
-    <a href="#projeler">Projeler</a>
+    <a href="#hakkimizda">Hakkımızda</a>
+    <a href="#projeler">Kurulumlar</a>
     <a href="#hizmetler">Hizmetler</a>
-    <a href="#tasarla">Mekânını tasarla</a>
-    <a class="btn btn--line" href="#iletisim">Proje başlat</a>
+    <a href="#surec">Süreç</a>
+    <a class="btn btn--line" href="#iletisim">Fiyat al</a>
   </nav>
 </header>
 
 <main>
-  <!-- ===== film: a room drawn, finished, furnished and lit as the page scrolls ===== -->
-  <section class="film" id="film" aria-label="Bir salonun eskizden akşam ışığına hikâyesi">
+  <!-- ===== film: a room measured, prepared, assembled and handed over as the page scrolls ===== -->
+  <section class="film" id="film" aria-label="Bir odanın ölçüden teslime mobilya kurulumu hikâyesi">
     <div class="stage">
       <div class="frames">
         <picture class="fr fr-1"><source media="(max-aspect-ratio:4/5)" srcset="img/film/1-plan-m.webp" width="572" height="1024"><img src="img/film/1-plan.webp" width="1024" height="572" alt="" fetchpriority="high"></picture>
         <picture class="fr fr-2"><source media="(max-aspect-ratio:4/5)" srcset="img/film/2-doku-m.webp" width="572" height="1024"><img src="img/film/2-doku.webp" width="1024" height="572" alt=""></picture>
         <picture class="fr fr-3"><source media="(max-aspect-ratio:4/5)" srcset="img/film/3-gunduz-m.webp" width="572" height="1024"><img src="img/film/3-gunduz.webp" width="1024" height="572" alt=""></picture>
-        <picture class="fr fr-4"><source media="(max-aspect-ratio:4/5)" srcset="img/film/4-aksam-m.webp" width="572" height="1024"><img src="img/film/4-aksam.webp" width="1024" height="572" alt="Akşam ışığında salon: LED'li kemerli niş, ışıklı ceviz kitaplık, bouclé kanepe, traverten sehpa, zeytin yeşili berjer ve halka avize"></picture>
+        <picture class="fr fr-4"><source media="(max-aspect-ratio:4/5)" srcset="img/film/4-aksam-m.webp" width="572" height="1024"><img src="img/film/4-aksam.webp" width="1024" height="572" alt="Montajı tamamlanmış, akşam ışığında bir salon: kitaplık, koltuk, sehpa ve avize yerinde"></picture>
         <i class="seam"></i>
       </div>
       <div class="scrim"></div>
       <div class="scrim scrim-intro"></div>
 
       <div class="intro wrap">
-        <p class="eyebrow">Akçe Mimarlık · İç mimarlık stüdyosu</p>
-        <h1>Bir çizgiyle başlar, <em>bir yaşam olur.</em></h1>
-        <p>Konut, ofis ve kafeler için konsept, 3D görselleştirme ve uygulama projesi. Mekânı önce kâğıtta kurar, sonra ışığıyla birlikte teslim ederiz.</p>
-        <div class="hint"><i></i>Kaydırın: eskizden akşam ışığına</div>
+        <p class="eyebrow">Van ve çevre iller · Mobilya montaj ustası</p>
+        <h1>Montaj işini <em>ustasına bırakın.</em></h1>
+        <p>Yatak odası, gardırop, TV ünitesi, mutfak dolabı ve vestiyer kurulumu; söküm-takım ve ev taşıma. Aynı gün kurulum, temiz ve titiz işçilik.</p>
+        <div class="hint"><i></i>Kaydırın: ölçüden teslime</div>
       </div>
 
       <ol class="chapters">
         <li class="chap wrap" data-from="0.4" data-to="2.3">
-          <span class="num">01 / 04 · Plan</span>
-          <h2>Önce <em>çizgi.</em></h2>
-          <p>Ölçü alınır, yerleşim çizilir. Her niş, her raf ve her ışık noktası daha ilk eskizde yerini bulur.</p>
+          <span class="num">01 / 04 · Ölçü</span>
+          <h2>Önce <em>ölçü.</em></h2>
+          <p>Mobilyanın geleceği alan ölçülür, parçalar listeyle kontrol edilir. Hangi dolap nereye gelecek daha ilk adımda belli olur.</p>
         </li>
         <li class="chap wrap" data-from="3.9" data-to="5.3">
-          <span class="num">02 / 04 · Doku</span>
-          <h2>Sonra <em>doku.</em></h2>
-          <p>Kireç sıva, ceviz, zeytin yeşili ve traverten. Malzemeyi mekânın kendi ışığına göre, numuneyle seçeriz.</p>
+          <span class="num">02 / 04 · Hazırlık</span>
+          <h2>Sonra <em>hazırlık.</em></h2>
+          <p>Zemin ve duvar korunur, koliler açılır, parçalar sırayla dizilir. İş başlamadan alan hazırdır.</p>
         </li>
         <li class="chap wrap" data-from="6.7" data-to="8.3">
-          <span class="num">03 / 04 · Mobilya</span>
-          <h2>Yaşam <em>yerleşir.</em></h2>
-          <p>Kanepe, sehpa, berjer ve bitki. Ölçüye göre, akışı bozmadan, her parça bir sebeple orada.</p>
+          <span class="num">03 / 04 · Montaj</span>
+          <h2>Montaj <em>başlar.</em></h2>
+          <p>Koltuk, dolap, sehpa ve avize. Hasarsız, vidası sağlam, kapağı ayarlı; her parça yerine oturur.</p>
         </li>
         <li class="chap wrap" data-from="9.9" data-to="10.95">
-          <span class="num">04 / 04 · Işık</span>
-          <h2>Akşam <em>sıcak.</em></h2>
-          <p>Kemerli nişte ve raflarda gizli LED, 2700 K. Aynı oda, gün batınca bambaşka bir his.</p>
+          <span class="num">04 / 04 · Teslim</span>
+          <h2>Akşam <em>hazır.</em></h2>
+          <p>Aynı gün kurulum: sabah gelen koliler akşam kullanıma hazır, alan temiz.</p>
         </li>
       </ol>
 
       <!-- data-p / data-m: a point on the 16:9 / 9:16 frame as fractions of its width and height; data-from / data-to: film seconds -->
       <div class="tags" aria-hidden="true">
-        <div class="tag" data-p=".525,.36" data-m=".52,.46" data-from="0.7" data-to="2.3"><span>Kemerli niş · Ø 120</span></div>
-        <div class="tag" data-mob="0" data-p=".25,.42" data-m=".15,.38" data-from="0.9" data-to="2.3"><span>Gömme raf</span></div>
-        <div class="tag" data-p=".8,.3" data-m=".8,.33" data-from="4.1" data-to="5.3"><span>Kireç sıva · sıcak bej</span></div>
-        <div class="tag" data-mob="0" data-p=".5,.8" data-m=".5,.68" data-from="4.3" data-to="5.3"><span>Malzeme numuneleri</span></div>
-        <div class="tag" data-mob="0" data-p=".27,.72" data-m=".17,.62" data-from="4.5" data-to="5.3"><span>Zeytin yeşili yivli kapak</span></div>
-        <div class="tag" data-p=".6,.68" data-m=".69,.61" data-from="6.9" data-to="8.3"><span>Bouclé kanepe</span></div>
-        <div class="tag" data-mob="0" data-p=".63,.82" data-m=".63,.69" data-from="7.1" data-to="8.3"><span>Traverten sehpa</span></div>
-        <div class="tag" data-mob="0" data-p=".63,.12" data-m=".66,.3" data-from="7.3" data-to="8.3"><span>Halka avize</span></div>
-        <div class="tag" data-p=".52,.26" data-m=".6,.4" data-from="10" data-to="10.95"><span>Kemerli niş · LED 2700 K</span></div>
-        <div class="tag" data-mob="0" data-p=".28,.33" data-m=".19,.4" data-from="10.1" data-to="10.95"><span>Işıklı raflar</span></div>
+        <div class="tag" data-p=".525,.36" data-m=".52,.46" data-from="0.7" data-to="2.3"><span>Ölçü alınan alan</span></div>
+        <div class="tag" data-mob="0" data-p=".25,.42" data-m=".15,.38" data-from="0.9" data-to="2.3"><span>Dolap yeri</span></div>
+        <div class="tag" data-p=".8,.3" data-m=".8,.33" data-from="4.1" data-to="5.3"><span>Duvar korunur</span></div>
+        <div class="tag" data-mob="0" data-p=".5,.8" data-m=".5,.68" data-from="4.3" data-to="5.3"><span>Parçalar sıralanır</span></div>
+        <div class="tag" data-mob="0" data-p=".27,.72" data-m=".17,.62" data-from="4.5" data-to="5.3"><span>Kapak ayarı</span></div>
+        <div class="tag" data-p=".6,.68" data-m=".69,.61" data-from="6.9" data-to="8.3"><span>Koltuk kurulumu</span></div>
+        <div class="tag" data-mob="0" data-p=".63,.82" data-m=".63,.69" data-from="7.1" data-to="8.3"><span>Orta sehpa</span></div>
+        <div class="tag" data-mob="0" data-p=".63,.12" data-m=".66,.3" data-from="7.3" data-to="8.3"><span>Avize takılır</span></div>
+        <div class="tag" data-p=".52,.26" data-m=".6,.4" data-from="10" data-to="10.95"><span>Aydınlatma bağlandı</span></div>
+        <div class="tag" data-mob="0" data-p=".28,.33" data-m=".19,.4" data-from="10.1" data-to="10.95"><span>Raflar yerleşti</span></div>
       </div>
 
       <nav class="rail" aria-label="Film bölümleri">
-        <button type="button" data-go="1.4">Plan</button>
-        <button type="button" data-go="4.6">Doku</button>
-        <button type="button" data-go="7.5">Mobilya</button>
-        <button type="button" data-go="10.4">Işık</button>
+        <button type="button" data-go="1.4">Ölçü</button>
+        <button type="button" data-go="4.6">Hazırlık</button>
+        <button type="button" data-go="7.5">Montaj</button>
+        <button type="button" data-go="10.4">Teslim</button>
       </nav>
 
       <div class="end wrap">
-        <h2>Sıradaki mekân <em>sizinki</em> olsun.</h2>
+        <h2>Sıradaki montaj <em>sizinki</em> olsun.</h2>
         <div class="acts">
-          <a class="btn btn--warm" href="#tasarla">Mekânını tasarla</a>
-          <a class="btn btn--line" href="#projeler">Projeleri gör</a>
+          <a class="btn btn--warm" href="#iletisim">Fiyat al</a>
+          <a class="btn btn--line" href="tel:+905304507565">0530 450 75 65</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== studio ===== -->
-  <section class="studio wrap" id="studyo" aria-labelledby="studio-h">
+  <!-- ===== about ===== -->
+  <section class="studio wrap" id="hakkimizda" aria-labelledby="studio-h">
     <div class="studio-grid">
-      <p class="eyebrow rv">Stüdyo</p>
+      <p class="eyebrow rv">Hakkımızda</p>
       <div class="studio-main">
-        <h2 id="studio-h" class="rv">Mekânı, içinde yaşayacak <em>insandan</em> başlatırız.</h2>
+        <h2 id="studio-h" class="rv">Mobilyanızı aldınız, <em>kurulumu</em> bize bırakın.</h2>
         <figure class="studio-media rv">
-          <div class="sm-big"><img src="img/studyo-doku.webp" width="580" height="502" loading="lazy" alt="Kemerli nişli, kireç sıvalı boş bir oda; zeminde meşe, ceviz, traverten ve kumaş numuneleri"></div>
-          <div class="sm-small"><img src="img/proje/banyo-zeytin.webp" width="900" height="1198" loading="lazy" alt="Akçe tasarımı zeytin yeşili banyo: kemerli LED ayna ve ışıklı nişler"></div>
-          <figcaption><span>01</span>Malzeme numunelerle, mekânın kendi ışığında seçilir.</figcaption>
-          <p class="sm-note" aria-hidden="true"><b>2</b><span>kurucu tasarımcı,<br>tek masa</span></p>
+          <div class="sm-big"><img src="img/film/3-gunduz.webp" width="1024" height="572" loading="lazy" alt="Montajı bitmiş, gün ışığındaki bir salon"></div>
+          <div class="sm-small"><img src="img/film/2-doku-m.webp" width="572" height="1024" loading="lazy" alt="Montaj öncesi boş oda"></div>
+          <figcaption><span>01</span>Boş odadan kullanıma hazır eve, tek günde.</figcaption>
+          <p class="sm-note" aria-hidden="true"><b>1</b><span>günde kurulum,<br>Van ve çevresi</span></p>
         </figure>
       </div>
       <div class="studio-side">
-      <div class="lede rv">
-        <p>Akçe, iki tasarımcının kurduğu bir iç mimarlık ve mimari tasarım stüdyosu. Bir banyonun nişinden bir kafenin sokağa açılan terasına kadar her işi aynı soruyla açıyoruz: burada kim, nasıl yaşayacak?</p>
-        <p>Cevabı önce plana, sonra malzemeye ve ışığa çeviririz. Teslim ettiğimiz şey yalnızca bir görsel değil; ustanın sahada okuyabileceği bir proje.</p>
-      </div>
-      <ul class="founders rv" aria-label="Kurucular">
-        <li><a href="https://www.instagram.com/ozgeeralpp/" target="_blank" rel="noopener"><span class="av" aria-hidden="true">Ö</span><span><small>Kurucu</small>@ozgeeralpp</span></a></li>
-        <li><a href="https://www.instagram.com/mina_gurkan/" target="_blank" rel="noopener"><span class="av" aria-hidden="true">M</span><span><small>Kurucu</small>@mina_gurkan</span></a></li>
-      </ul>
+        <div class="lede rv">
+          <p>Van Mobilya Montaj, Van ve çevre illerde ev ve iş yeri mobilyalarını kuran bir montaj ekibi. Mobilya mağazasından geldiği gibi, ölçüsüne ve kullanımına uygun şekilde kurar; hasarsız, temiz ve zamanında teslim ederiz.</p>
+          <p>Yalnızca kurulum değil: taşınırken söküm-takım, ev taşıma, tadilat ve tamirat işlerinde de aynı ekip, aynı titizlik.</p>
+        </div>
         <dl class="facts rv">
-          <div><dt>Disiplin</dt><dd>İç mimarlık · Mimari</dd></div>
-          <div><dt>Ölçek</dt><dd>Konut, ofis, kafe</dd></div>
-          <div><dt>Çıktı</dt><dd>3D görsel + uygulama projesi</dd></div>
-          <div><dt>İlk adım</dt><dd>Tanışma ve ölçü</dd></div>
+          <div><dt>Bölge</dt><dd>Van ve çevre iller</dd></div>
+          <div><dt>Süre</dt><dd>Aynı gün kurulum</dd></div>
+          <div><dt>Fiyat</dt><dd>Anlaşmalı, net</dd></div>
+          <div><dt>İlk adım</dt><dd>Mesaj veya arama</dd></div>
         </dl>
       </div>
     </div>
   </section>
 
-  <!-- ===== projects: a horizontal reel, pinned and scrubbed by scroll on wide screens ===== -->
+  <!-- ===== what gets assembled: a horizontal reel, pinned and scrubbed by scroll on wide screens ===== -->
   <section class="reel" id="projeler" aria-labelledby="proj-h">
     <div class="reel-pin">
       <div class="reel-head wrap">
         <div>
-          <p class="eyebrow">Projeler</p>
-          <h2 id="proj-h">Seçili <em>işler.</em></h2>
+          <p class="eyebrow">Kurulumlar</p>
+          <h2 id="proj-h">Neler <em>kuruyoruz?</em></h2>
         </div>
-        <p>Banyodan kafeye, son tasarımlarımızdan bir seçki. Görseller stüdyonun kendi paylaşımları.</p>
+        <p>Yatak odasından mutfağa, her tür mobilya ve marka. Çalışma fotoğrafları için Instagram sayfamıza bakabilirsiniz.</p>
       </div>
       <div class="reel-track" id="reel">
         <article class="pcard pcard--tall">
-          <div class="ph"><img src="img/proje/banyo-zeytin.webp" width="900" height="1198" loading="lazy" alt="İzometrik banyo kesiti: zeytin yeşili yivli lavabo dolabı, kemerli LED ayna, iki sarkıt ve ışıklı nişler"></div>
-          <div class="cap"><span class="meta"><span>Banyo</span><span>3D görselleştirme</span></span><h3>Zeytin yeşili banyo</h3><p>Kemerli LED ayna, yivli dolap kapakları, traverten tezgah ve sıcak ışıklı nişler.</p></div>
+          <div class="ph"><svg aria-hidden="true"><use href="#ill-dolap"/></svg></div>
+          <div class="cap"><span class="meta"><span>Yatak odası</span><span>Gardırop</span></span><h3>Gardırop &amp; vestiyer</h3><p>Kapak, ray ve raf ayarları tek tek yapılır; duvara emniyetle sabitlenir.</p></div>
         </article>
         <article class="pcard">
-          <div class="ph"><img src="img/proje/kafe-teras.webp" width="900" height="999" loading="lazy" alt="Kiremit rengi sıvalı duvarlı kafe, kemerli vitrin ve sokak terasında oturan insanlar"></div>
-          <div class="cap"><span class="meta"><span>Ticari</span><span>Kafe</span></span><h3>Kiremit duvarlı kafe</h3><p>Sokağa açılan teras, siyah çerçeveli kemerli vitrin ve sıcak kırmızı sıva.</p></div>
+          <div class="ph"><svg aria-hidden="true"><use href="#ill-tv"/></svg></div>
+          <div class="cap"><span class="meta"><span>Salon</span><span>TV ünitesi</span></span><h3>TV ünitesi</h3><p>Duvar paneli, alt dolap ve raflar; kablo payları baştan hesaplanarak kurulur.</p></div>
         </article>
         <article class="pcard">
-          <div class="ph"><img src="img/proje/ofis-kutuphane.webp" width="900" height="999" loading="lazy" alt="Yönetici ofisi: koyu raflı, ışıklı kütüphane duvarı, çalışma masası ve deri koltuk"></div>
-          <div class="cap"><span class="meta"><span>Ofis</span><span>3D görselleştirme</span></span><h3>Yönetici ofisi</h3><p>Işıklı raflı kütüphane duvarı, koyu ahşap ve sakin bir çalışma düzeni.</p></div>
+          <div class="ph"><svg aria-hidden="true"><use href="#ill-mutfak"/></svg></div>
+          <div class="cap"><span class="meta"><span>Mutfak</span><span>Dolap</span></span><h3>Mutfak dolapları</h3><p>Üst ve alt dolap montajı, eski kapakların yenileriyle değiştirilmesi.</p></div>
         </article>
         <article class="pcard">
-          <div class="ph"><img src="img/proje/wc-ahsap.webp" width="900" height="996" loading="lazy" alt="Misafir WC: asma klozet, bakır kumanda paneli, ahşap kaplama ve LED'li nişler"></div>
-          <div class="cap"><span class="meta"><span>Banyo</span><span>Misafir WC</span></span><h3>Ahşap nişli WC</h3><p>Gömme rezervuar, bakır armatürler ve gizli LED’li ahşap nişler.</p></div>
+          <div class="ph"><svg aria-hidden="true"><use href="#ill-yatak"/></svg></div>
+          <div class="cap"><span class="meta"><span>Yatak odası</span><span>Takım</span></span><h3>Yatak odası takımı</h3><p>Baza, başlık, komodin ve şifonyer; takım bütün olarak aynı gün kurulur.</p></div>
         </article>
         <article class="pcard">
-          <div class="ph"><img src="img/proje/yatak-halka.webp" width="900" height="999" loading="lazy" alt="Yatak odası: halka avize, kemer gölgeli bej duvar, bordo yastıklar ve yanlarda sarkıt aplikler"></div>
-          <div class="cap"><span class="meta"><span>Yatak odası</span><span>3D görselleştirme</span></span><h3>Halka avizeli yatak odası</h3><p>Kemer gölgeli duvar, bordo dokunuşlar ve yumuşak yan aydınlatma.</p></div>
+          <div class="ph"><svg aria-hidden="true"><use href="#ill-koltuk"/></svg></div>
+          <div class="cap"><span class="meta"><span>Salon</span><span>Koltuk</span></span><h3>Koltuk &amp; oturma grubu</h3><p>Ayak, bağlantı ve katlanır mekanizma kurulumu; sehpa ve orta masa dahil.</p></div>
         </article>
-        <a class="pcard pcard--cta" href="https://www.instagram.com/akcemimarlik/" target="_blank" rel="noopener">
+        <article class="pcard">
+          <div class="ph"><svg aria-hidden="true"><use href="#ill-tasima"/></svg></div>
+          <div class="cap"><span class="meta"><span>Taşınma</span><span>Söküm-takım</span></span><h3>Söküm, takım &amp; taşıma</h3><p>Eski evde sökülür, yeni evde olduğu gibi kurulur; ev taşıma da yapılır.</p></div>
+        </article>
+        <a class="pcard pcard--cta" href="https://www.instagram.com/vanmobilyamontaj/" target="_blank" rel="noopener">
           <svg aria-hidden="true"><use href="#i-ig"/></svg>
-          <span>Tüm projeler ve süreç videoları</span>
-          <b>@akcemimarlik <svg aria-hidden="true"><use href="#i-arrow"/></svg></b>
+          <span>Çalışma videoları ve fotoğrafları</span>
+          <b>@vanmobilyamontaj <svg aria-hidden="true"><use href="#i-arrow"/></svg></b>
         </a>
       </div>
       <div class="reel-bar wrap" aria-hidden="true"><i id="reel-prog"></i></div>
@@ -236,31 +226,31 @@
   <section class="services wrap" id="hizmetler" aria-labelledby="svc-h">
     <div class="svc-head">
       <p class="eyebrow rv">Hizmetler</p>
-      <h2 id="svc-h" class="rv">Fikirden <em>teslime</em>, tek masada.</h2>
+      <h2 id="svc-h" class="rv">Kurulumdan <em>taşımaya</em>, tek ekipte.</h2>
     </div>
     <ol class="svc-list">
-      <li class="rv"><div class="svc-ph"><img src="img/hizmet/konsept.webp" width="825" height="1024" loading="lazy" alt="Ahşap, traverten, kireç sıva ve kumaş numuneleri, zeytin yeşili renk kartı, pirinç kulp ve kemerli niş eskizi"></div><span class="n">01</span><h3>Konsept &amp; moodboard</h3><p>Stil, renk ve malzeme yönü. İlk toplantıdan sonra mekânın havasını tek sayfada görürsünüz.</p></li>
-      <li class="rv"><div class="svc-ph"><img src="img/hizmet/3d.webp" width="825" height="1024" loading="lazy" alt="Kemerli LED nişli, bouclé kanepeli bir salonun 3D görseli"></div><span class="n">02</span><h3>3D görselleştirme</h3><p>Fotogerçekçi render ve izometrik kesitler. Uygulamadan önce gündüz ve akşam halini görün.</p></li>
-      <li class="rv"><div class="svc-ph"><img src="img/hizmet/uygulama.webp" width="825" height="1024" loading="lazy" alt="Çizim masasında kat planı ve kemerli niş görünüşü, cetvel ve eskiz kâğıdı"></div><span class="n">03</span><h3>Uygulama projesi</h3><p>Plan, kesit, detay paftaları ve aydınlatma planı: ustanın sahada okuyacağı çizimler.</p></li>
-      <li class="rv"><div class="svc-ph"><img src="img/hizmet/mutfak-banyo.webp" width="825" height="1024" loading="lazy" alt="Zeytin yeşili yivli lavabo dolabı, traverten tezgah, LED aynalı ve ışıklı nişli banyo"></div><span class="n">04</span><h3>Mutfak &amp; banyo</h3><p>Ölçüye özel dolap, niş ve ıslak hacim tasarımı. Porselen, traverten, ahşap.</p></li>
-      <li class="rv"><div class="svc-ph"><img src="img/hizmet/ticari.webp" width="825" height="1024" loading="lazy" alt="Akşam ışığında kemerli vitrinli, kiremit sıvalı bir kafe cephesi ve sokak masaları"></div><span class="n">05</span><h3>Ticari mekân</h3><p>Kafe, ofis ve mağaza. Markanın kimliğini sokaktan içeriye taşıyan mekânlar.</p></li>
-      <li class="rv"><div class="svc-ph"><img src="img/hizmet/aydinlatma.webp" width="825" height="1024" loading="lazy" alt="Yatak üzerinde yanan üç halkalı sarkıt avize ve duvar aplikleri"></div><span class="n">06</span><h3>Aydınlatma tasarımı</h3><p>Gizli LED, sarkıt ve aplik. Renk sıcaklığı ve ışık senaryosu projeyle birlikte.</p></li>
+      <li class="rv"><span class="n">01</span><h3>Hızlı montaj</h3><p>Aynı gün kurulum. Sabah gelen koliler akşam kullanıma hazır; Van ve çevre ilçelerde.</p></li>
+      <li class="rv"><span class="n">02</span><h3>Mobilya kurulumu</h3><p>Yatak odası, yemek odası, koltuk, kapı, TV ünitesi, mutfak dolabı ve vestiyer. Hangi marka olursa olsun.</p></li>
+      <li class="rv"><span class="n">03</span><h3>Söküm &amp; takım</h3><p>Taşınırken sökülen mobilya yeni evde olduğu gibi, eksiksiz kurulur.</p></li>
+      <li class="rv"><span class="n">04</span><h3>Ev taşıma</h3><p>Eşyalarınızı koruyarak taşır, yeni evde yerine yerleştiririz.</p></li>
+      <li class="rv"><span class="n">05</span><h3>Tadilat &amp; tamirat</h3><p>Kapak, menteşe, çekmece ve ray tamiri; küçük tadilat ve ayar işleri.</p></li>
+      <li class="rv"><span class="n">06</span><h3>Mutfak yenileme</h3><p>Eski mutfak kapaklarını yenileriyle değiştiriyoruz; mutfağınız yeniden çıkar.</p></li>
     </ol>
   </section>
 
-  <!-- ===== material note: from their story highlight ===== -->
-  <section class="note dark wrap" id="malzeme" aria-labelledby="note-h">
+  <!-- ===== why us ===== -->
+  <section class="note dark wrap" id="neden" aria-labelledby="note-h">
     <div class="note-grid">
       <div>
-        <p class="eyebrow rv">Malzeme notu</p>
-        <h2 id="note-h" class="rv">Neden <em>porselen?</em></h2>
-        <blockquote class="rv">Tasarımda zemin, duvar paneli, mutfak tezgahı ve tezgah arasında porselen kullanmayı tercih ettik.<cite>Akçe, Instagram</cite></blockquote>
+        <p class="eyebrow rv">Neden biz?</p>
+        <h2 id="note-h" class="rv">Neden <em>usta?</em></h2>
+        <blockquote class="rv">Mobilyanızı aldınız! Kim kuracak diye düşünmeyin.<cite>Van Mobilya Montaj, Instagram</cite></blockquote>
       </div>
       <ul class="why">
-        <li class="rv"><b>Derzsiz görünüm</b><span>Büyük ebatlı plakalar zeminden duvara kesintisiz bir yüzey kurar.</span></li>
-        <li class="rv"><b>Leke tutmaz</b><span>Gözeneksiz yüzey kahveyi, yağı ve suyu içine almaz.</span></li>
-        <li class="rv"><b>Isıya dayanıklı</b><span>Sıcak tencere tezgaha doğrudan konabilir.</span></li>
-        <li class="rv"><b>Doğal taş görünümü</b><span>Mermer ve traverten dokusu, bakımı taş kadar zor olmadan.</span></li>
+        <li class="rv"><b>Aynı gün kurulum</b><span>Beklemeden, size uygun saatte ekip kapınızda.</span></li>
+        <li class="rv"><b>Temiz &amp; titiz işçilik</b><span>Ambalaj toplanır, zemin ve mobilya korunur, alan temiz bırakılır.</span></li>
+        <li class="rv"><b>Güvenilir &amp; zamanında</b><span>Söylenen saatte gelir, söylenen günde teslim ederiz.</span></li>
+        <li class="rv"><b>Uygun fiyat</b><span>Fiyat işe başlamadan konuşulur ve netleşir.</span></li>
       </ul>
     </div>
     <div class="slab" aria-hidden="true"></div>
@@ -270,98 +260,15 @@
   <section class="process wrap" id="surec" aria-labelledby="proc-h">
     <div class="proc-head">
       <p class="eyebrow rv">Süreç</p>
-      <h2 id="proc-h" class="rv">Beş adımda <em>mekân.</em></h2>
+      <h2 id="proc-h" class="rv">Beş adımda <em>kurulum.</em></h2>
     </div>
     <ol class="steps" id="steps">
-      <li><span class="dot"></span><b>Tanışma &amp; ölçü</b><p>Mekânı görür, ölçüleri alır, nasıl yaşadığınızı dinleriz.</p></li>
-      <li><span class="dot"></span><b>Konsept</b><p>Yerleşim alternatifleri ve moodboard ile yön belirlenir.</p></li>
-      <li><span class="dot"></span><b>3D görsel</b><p>Gündüz ve akşam render’larıyla son kararlar verilir.</p></li>
-      <li><span class="dot"></span><b>Uygulama projesi</b><p>Teknik çizimler, malzeme listesi ve aydınlatma planı.</p></li>
-      <li><span class="dot"></span><b>Uygulama</b><p>Sahada ekip ve tedarikçilerle birlikte, ışık yanana kadar.</p></li>
+      <li><span class="dot"></span><b>Mesaj veya arama</b><p>Hangi mobilyalar, hangi ilçe: yazın ya da arayın.</p></li>
+      <li><span class="dot"></span><b>Net fiyat</b><p>Parça sayısına göre fiyat konuşulur, işe başlamadan netleşir.</p></li>
+      <li><span class="dot"></span><b>Montaj günü</b><p>Ekip gelir, koliler açılır, parçalar sırayla kurulur.</p></li>
+      <li><span class="dot"></span><b>Kontrol</b><p>Kapak, çekmece ve ray ayarları tek tek kontrol edilir.</p></li>
+      <li><span class="dot"></span><b>Temizlik &amp; teslim</b><p>Ambalaj toplanır, alan temiz bırakılır, mobilya kullanıma hazır.</p></li>
     </ol>
-  </section>
-
-  <!-- ===== configurator ===== -->
-  <section class="design wrap" id="tasarla" aria-labelledby="des-h">
-    <div class="des-head">
-      <div>
-        <p class="eyebrow">Mekânını tasarla</p>
-        <h2 id="des-h">Kendi salonunu <em>kur.</em></h2>
-      </div>
-      <p>Stili, duvar detayını, zemini ve ışığı seçin; salon üç boyutlu kurulsun. Gündüzden akşama çevirin, beğendiğiniz kombinasyonu bize gönderin, gerisini birlikte çizelim.</p>
-    </div>
-    <div class="des-body">
-      <div class="des-stage">
-        <figure class="view" id="view">
-          <img class="view-still" src="img/film-poster.webp" width="1600" height="900" alt="">
-          <canvas id="s3d" tabindex="0" role="img" aria-label="Seçtiğiniz salonun üç boyutlu görünümü"></canvas>
-          <span class="view-hint" aria-hidden="true"><svg><use href="#i-drag"/></svg>Sürükleyerek çevirin</span>
-          <div class="daynight" role="group" aria-label="Işık">
-            <button type="button" aria-pressed="false" data-ev="0"><svg aria-hidden="true"><use href="#i-sun"/></svg>Gündüz</button>
-            <button type="button" aria-pressed="true" data-ev="1"><svg aria-hidden="true"><use href="#i-moon"/></svg>Akşam</button>
-          </div>
-          <p class="view-loading" aria-hidden="true">3D salon hazırlanıyor</p>
-        </figure>
-        <div class="mood" aria-label="Seçtiğiniz paletin renkleri"><span class="mood-l">Palet</span><ul id="mood"></ul></div>
-      </div>
-      <form class="des-form" id="des-form">
-        <fieldset>
-          <legend>Stil</legend>
-          <div class="chips chips--style" id="f-style">
-            <label><input type="radio" name="style" value="sicak" checked><span><i class="pal pal-sicak"></i>Sıcak minimal</span></label>
-            <label><input type="radio" name="style" value="japandi"><span><i class="pal pal-japandi"></i>Japandi</span></label>
-            <label><input type="radio" name="style" value="luks"><span><i class="pal pal-luks"></i>Modern lüks</span></label>
-            <label><input type="radio" name="style" value="toprak"><span><i class="pal pal-toprak"></i>Toprak &amp; kil</span></label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Duvar detayı</legend>
-          <div class="chips">
-            <label><input type="radio" name="feature" value="kemer" checked><span>Kemerli niş</span></label>
-            <label><input type="radio" name="feature" value="cita"><span>Ahşap çıta</span></label>
-            <label><input type="radio" name="feature" value="mermer"><span>Mermer panel</span></label>
-            <label><input type="radio" name="feature" value="sade"><span>Sade sıva</span></label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Zemin</legend>
-          <div class="chips">
-            <label><input type="radio" name="floor" value="mese" checked><span><i class="fl fl-mese"></i>Meşe</span></label>
-            <label><input type="radio" name="floor" value="ceviz"><span><i class="fl fl-ceviz"></i>Ceviz</span></label>
-            <label><input type="radio" name="floor" value="traverten"><span><i class="fl fl-traverten"></i>Traverten</span></label>
-            <label><input type="radio" name="floor" value="beton"><span><i class="fl fl-beton"></i>Mikro beton</span></label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Aydınlatma</legend>
-          <div class="chips">
-            <label><input type="radio" name="lamp" value="halka" checked><span>Halka avize</span></label>
-            <label><input type="radio" name="lamp" value="sarkit"><span>Glob sarkıt</span></label>
-            <label><input type="radio" name="lamp" value="lambader"><span>Lambader</span></label>
-          </div>
-          <div class="chips chips--k" role="group" aria-label="Işık rengi">
-            <label><input type="radio" name="kelvin" value="2700" checked><span><i class="k k27"></i>2700 K</span></label>
-            <label><input type="radio" name="kelvin" value="3000"><span><i class="k k30"></i>3000 K</span></label>
-            <label><input type="radio" name="kelvin" value="4000"><span><i class="k k40"></i>4000 K</span></label>
-          </div>
-        </fieldset>
-        <div class="sizes">
-          <div>
-            <label class="lbl" for="d-w"><span>Genişlik</span><output id="o-w">520 cm</output></label>
-            <input type="range" id="d-w" name="W" min="380" max="700" step="10" value="520">
-          </div>
-          <div>
-            <label class="lbl" for="d-d"><span>Derinlik</span><output id="o-d">420 cm</output></label>
-            <input type="range" id="d-d" name="D" min="320" max="600" step="10" value="420">
-          </div>
-        </div>
-        <dl class="spec" id="des-spec"></dl>
-        <div class="send">
-          <button class="btn btn--ink" type="button" id="des-send"><svg aria-hidden="true"><use href="#i-ig"/></svg>Bu tasarımı Instagram’dan gönder</button>
-          <p class="small" id="des-note">Seçimleriniz panoya kopyalanır ve Instagram mesajı açılır; yapıştırıp gönderin.</p>
-        </div>
-      </form>
-    </div>
   </section>
 
   <!-- ===== contact ===== -->
@@ -369,56 +276,65 @@
     <div class="ct-grid">
       <div>
         <p class="eyebrow">İletişim</p>
-        <h2 id="ct-h">Mekânınızı <em>konuşalım.</em></h2>
-        <p class="ct-lede">Birkaç satır yazın: nerede, ne kadar büyük, nasıl bir his. İlk görüşmede ölçüyü ve yönü birlikte belirleriz.</p>
-        <a class="ig-big" href="https://www.instagram.com/akcemimarlik/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg><span><small>Instagram</small>@akcemimarlik</span></a>
+        <h2 id="ct-h">Kurulumu <em>konuşalım.</em></h2>
+        <p class="ct-lede">Ne kurulacağını ve hangi ilçede olduğunuzu yazın. Fiyatı ve gelebileceğimiz günü hemen bildirelim.</p>
+        <div class="ct-links">
+          <a class="ig-big" href="tel:+905304507565"><svg aria-hidden="true"><use href="#i-phone"/></svg><span><small>Telefon</small>0530 450 75 65</span></a>
+          <a class="ig-big" href="https://www.instagram.com/vanmobilyamontaj/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg><span><small>Instagram</small>@vanmobilyamontaj</span></a>
+        </div>
       </div>
       <form class="form" id="ct-form" novalidate>
         <div class="row">
           <div class="field"><label for="ct-name">Ad soyad</label><input id="ct-name" name="name" autocomplete="name" required></div>
-          <div class="field"><label for="ct-city">Şehir / ilçe</label><input id="ct-city" name="city" autocomplete="address-level2"></div>
+          <div class="field"><label for="ct-city">İlçe / mahalle</label><input id="ct-city" name="city" autocomplete="address-level2"></div>
         </div>
         <fieldset>
-          <legend>Mekân</legend>
+          <legend>Ne kurulacak?</legend>
           <div class="chips">
-            <label><input type="checkbox" name="kind" value="Salon" checked><span>Salon</span></label>
-            <label><input type="checkbox" name="kind" value="Mutfak"><span>Mutfak</span></label>
-            <label><input type="checkbox" name="kind" value="Banyo"><span>Banyo</span></label>
-            <label><input type="checkbox" name="kind" value="Yatak odası"><span>Yatak odası</span></label>
-            <label><input type="checkbox" name="kind" value="Ofis"><span>Ofis</span></label>
-            <label><input type="checkbox" name="kind" value="Kafe / mağaza"><span>Kafe / mağaza</span></label>
+            <label><input type="checkbox" name="kind" value="Yatak odası" checked><span>Yatak odası</span></label>
+            <label><input type="checkbox" name="kind" value="Gardırop"><span>Gardırop</span></label>
+            <label><input type="checkbox" name="kind" value="Mutfak dolabı"><span>Mutfak dolabı</span></label>
+            <label><input type="checkbox" name="kind" value="TV ünitesi"><span>TV ünitesi</span></label>
+            <label><input type="checkbox" name="kind" value="Koltuk takımı"><span>Koltuk takımı</span></label>
+            <label><input type="checkbox" name="kind" value="Vestiyer"><span>Vestiyer</span></label>
+            <label><input type="checkbox" name="kind" value="Kapı"><span>Kapı</span></label>
+            <label><input type="checkbox" name="kind" value="Söküm-takım / taşıma"><span>Söküm-takım / taşıma</span></label>
           </div>
         </fieldset>
         <fieldset>
-          <legend>Hizmet</legend>
+          <legend>Ne zaman?</legend>
           <div class="chips">
-            <label><input type="radio" name="svc" value="Konsept + 3D görsel" checked><span>Konsept + 3D</span></label>
-            <label><input type="radio" name="svc" value="Uygulama projesi"><span>Uygulama projesi</span></label>
-            <label><input type="radio" name="svc" value="Anahtar teslim"><span>Anahtar teslim</span></label>
+            <label><input type="radio" name="when" value="Aynı gün" checked><span>Aynı gün</span></label>
+            <label><input type="radio" name="when" value="Bu hafta"><span>Bu hafta</span></label>
+            <label><input type="radio" name="when" value="Tarih planlı"><span>Tarih planlı</span></label>
           </div>
         </fieldset>
-        <div class="field"><label for="ct-note">Not</label><textarea id="ct-note" name="note" placeholder="Metrekare, tarih, beğendiğiniz bir proje…"></textarea></div>
+        <div class="field"><label for="ct-note">Not</label><textarea id="ct-note" name="note" placeholder="Mobilya markası, kaç parça, kat / asansör durumu…"></textarea></div>
         <p class="err" id="ct-err" role="alert"></p>
-        <button class="btn btn--warm" type="button" id="ct-send"><svg aria-hidden="true"><use href="#i-ig"/></svg>Mesajı kopyala, Instagram’da aç</button>
-        <p class="small" id="ct-note2">Mesajınız panoya kopyalanır ve @akcemimarlik sohbeti açılır; yapıştırıp gönderin.</p>
+        <div class="acts-row">
+          <button class="btn btn--warm" type="button" id="ct-wa"><svg aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp’tan gönder</button>
+          <a class="btn btn--line" href="tel:+905304507565"><svg aria-hidden="true"><use href="#i-phone"/></svg>Hemen ara</a>
+        </div>
+        <button class="link-btn" type="button" id="ct-ig">Bunun yerine mesajı kopyala, Instagram’da aç</button>
+        <p class="small" id="ct-note2">WhatsApp mesajı seçimlerinizle hazır açılır. Instagram’da mesaj önceden yazılamadığı için panoya kopyalanır, yapıştırıp gönderirsiniz.</p>
       </form>
     </div>
   </section>
 </main>
 
 <footer class="foot wrap">
-  <p class="big">Bir çizgiyle başlar, <em>bir yaşam olur.</em></p>
+  <p class="big">Montaj işini <em>ustasına bırakın.</em></p>
   <div class="foot-row">
-    <span class="foot-brand"><svg aria-hidden="true"><use href="#mark"/></svg>Akçe Mimarlık · Design | Architecture</span>
-    <a href="https://www.instagram.com/akcemimarlik/" target="_blank" rel="noopener">Instagram · @akcemimarlik</a>
+    <span class="foot-brand"><svg aria-hidden="true"><use href="#mark"/></svg>Van Mobilya Montaj · Profesyonel hizmet</span>
+    <a href="tel:+905304507565">0530 450 75 65</a>
+    <a href="https://www.instagram.com/vanmobilyamontaj/" target="_blank" rel="noopener">Instagram · @vanmobilyamontaj</a>
     <a href="#film">Başa dön ↑</a>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/site.js?v=3"></script>
-<script src="js/film.js?v=3"></script>
-<script type="module" src="js/studio.js?v=3"></script>
+<script src="js/site.js?v=4"></script>
+<script src="js/film.js?v=4"></script>
 </body>
 </html>

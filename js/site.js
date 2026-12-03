@@ -1,7 +1,7 @@
-// Akçe: header and menu, reveals, the pinned project reel, the process line, the contact form.
-// The scroll film is js/film.js, the configurator js/studio.js (both modules).
+// Van Mobilya Montaj: header and menu, reveals, the pinned reel, the process line, the quote form.
+// The scroll film is js/film.js.
 (() => {
-  const IG = 'akcemimarlik';
+  const IG = 'vanmobilyamontaj', WA = '905304507565';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const live = document.documentElement.classList.contains('live-film');
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -50,14 +50,14 @@
   }
 
   // ---------- slab drift ----------
-  const note = $('#malzeme'), slab = $('.slab', note);
+  const note = $('#neden'), slab = $('.slab', note);
   function moveSlab() {
     const r = note.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) return;
     slab.style.setProperty('--slab', ((r.top + r.height / 2 - innerHeight / 2) * -.12).toFixed(1) + 'px');
   }
 
-  // ---------- studio picture: a slow drift inside its frame ----------
+  // ---------- about picture: a slow drift inside its frame ----------
   const smImg = $('.sm-big img'), smBox = $('.sm-big');
   function moveStudio() {
     if (!smImg) return;
@@ -95,23 +95,27 @@
     window.open(`https://ig.me/m/${IG}`, '_blank', 'noopener');
     say(ok ? 'Mesaj kopyalandı. Instagram sohbetine yapıştırıp gönderin.' : 'Instagram açıldı. Mesajınızı yazıp gönderin.');
   }
-  window.Akçe = { copyAndOpen, say };
 
-  // ---------- contact form ----------
+  // ---------- quote form: WhatsApp with the message ready, or copy + Instagram ----------
   const form = $('#ct-form'), err = $('#ct-err');
-  $('#ct-send').addEventListener('click', () => {
+  function compose() {
     const f = new FormData(form), name = $('#ct-name');
     name.removeAttribute('aria-invalid');
-    if (!f.get('name').trim()) { name.setAttribute('aria-invalid', 'true'); err.textContent = 'Adınızı yazın, size nasıl hitap edeceğimizi bilelim.'; name.focus(); return; }
+    if (!f.get('name').trim()) { name.setAttribute('aria-invalid', 'true'); err.textContent = 'Adınızı yazın, size nasıl hitap edeceğimizi bilelim.'; name.focus(); return null; }
     err.textContent = '';
     const kinds = f.getAll('kind');
-    const msg = ['Merhaba Akçe, web sitenizden yazıyorum.',
+    return ['Merhaba, web sitenizden yazıyorum. Mobilya montajı için fiyat almak istiyorum.',
       `Ad: ${f.get('name').trim()}`,
       f.get('city').trim() && `Yer: ${f.get('city').trim()}`,
-      kinds.length && `Mekân: ${kinds.join(', ')}`,
-      `Hizmet: ${f.get('svc')}`,
+      kinds.length && `Kurulacak: ${kinds.join(', ')}`,
+      `Zaman: ${f.get('when')}`,
       f.get('note').trim() && `Not: ${f.get('note').trim()}`].filter(Boolean).join('\n');
-    copyAndOpen(msg);
+  }
+  $('#ct-wa').addEventListener('click', () => {
+    const msg = compose(); if (!msg) return;
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    say('WhatsApp açıldı. Mesaj hazır, göndermeniz yeterli.');
   });
+  $('#ct-ig').addEventListener('click', () => { const msg = compose(); if (msg) copyAndOpen(msg); });
   form.addEventListener('submit', e => e.preventDefault());
 })();
