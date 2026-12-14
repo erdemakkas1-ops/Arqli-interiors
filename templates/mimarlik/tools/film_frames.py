@@ -53,7 +53,7 @@ def ecc_warp(ref, b):
         _, warp = cv2.findTransformECC(cv2.GaussianBlur(g(ref), (0, 0), sigma), cv2.GaussianBlur(g(b), (0, 0), sigma), warp, cv2.MOTION_HOMOGRAPHY, (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 600, 1e-7), None, 5)
     return warp
 
-def video_wipe(path, plan, doku, n, f0=10, f1=100, n_in=3, n_out=5):
+def video_wipe(path, plan, doku, n, f0=10, f1=100, n_in=3, n_out=5, lock_end=True):
     """plan -> doku from a generated video: frames f0..f1 are resampled, locked to the plan at the start and to the doku
     frame at the end (the warp is interpolated), and faded in/out over a few frames so the junctions do not pop"""
     cap = cv2.VideoCapture(path); fr = []
@@ -61,16 +61,16 @@ def video_wipe(path, plan, doku, n, f0=10, f1=100, n_in=3, n_out=5):
         ok, im = cap.read()
         if not ok: break
         fr.append(cv2.resize(cv2.cvtColor(im, cv2.COLOR_BGR2RGB), (plan.shape[1], plan.shape[0]), interpolation=cv2.INTER_AREA).astype(np.float32))
-    n_vid = n - n_in - n_out
+    n_vid = n - n_in - (n_out if lock_end else 0)
     idx = np.linspace(f0, (len(fr) - 1) if f1 < 0 else min(f1, len(fr) - 1), n_vid).round().astype(int)
-    w0, w1 = ecc_warp(plan, fr[idx[0]]), ecc_warp(doku, fr[idx[-1]])
+    w0 = ecc_warp(plan, fr[idx[0]]); w1 = ecc_warp(doku, fr[idx[-1]]) if lock_end else w0
     pw = lambda im, W: cv2.warpPerspective(im, W, (plan.shape[1], plan.shape[0]), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
     # the perspective map cannot bend a bookcase that the video drew a little differently, so the leftover is taken out with a dense flow:
     # exactly the plan's geometry at the start, exactly the doku frame's at the end, a gradual change in between
     gray = lambda x: cv2.GaussianBlur(cv2.cvtColor(x.astype(np.uint8), cv2.COLOR_RGB2GRAY), (0, 0), 1.0)
     dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
     fl0 = dis.calc(gray(plan), gray(pw(fr[idx[0]], w0)), None)
-    fl1 = dis.calc(gray(doku), gray(pw(fr[idx[-1]], w1)), None)
+    fl1 = dis.calc(gray(doku), gray(pw(fr[idx[-1]], w1)), None) if lock_end else np.zeros_like(fl0)
     h, w = plan.shape[:2]; gx, gy = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
     vid = []
     for k, i in enumerate(idx):
@@ -80,7 +80,7 @@ def video_wipe(path, plan, doku, n, f0=10, f1=100, n_in=3, n_out=5):
     out = [mix(plan, vid[0], np.full(plan.shape[:2], smooth(0, 1, j / n_in), np.float32)) for j in range(1, n_in + 1)] if False else \
           [plan * (1 - j / (n_in + 1)) + vid[0] * (j / (n_in + 1)) for j in range(1, n_in + 1)]
     out += vid
-    out += [vid[-1] * (1 - j / (n_out + 1)) + doku * (j / (n_out + 1)) for j in range(1, n_out + 1)]
+    out += [vid[-1] * (1 - j / (n_out + 1)) + doku * (j / (n_out + 1)) for j in range(1, n_out + 1)] if lock_end else []
     return out
 
 def wipe_frames(a, b, n):
@@ -150,8 +150,14 @@ def build(prefix, names):
         # the 9:16 stills were generated one by one and are not the same camera: no warping them onto each other (it shears the room).
         # Where a generated video exists the camera change is part of the video, and its ends are locked to the stills.
         aks = pw_to(gun, aks)
-        wipe = video_wipe(VIDEO_M, plan, doku, N_WIPE, f0=4, f1=76) if os.path.exists(VIDEO_M) else wipe_frames(plan, align_ecc(gun, doku), N_WIPE)
-        furn = video_wipe(VIDEO_M2, doku, gun, N_FURN, f0=0, f1=-1, n_in=2, n_out=3) if os.path.exists(VIDEO_M2) else furniture_frames(align_ecc(gun, doku), gun, N_FURN)
+        if os.path.exists(VIDEO_M) and os.path.exists(VIDEO_M2):
+            # the two videos are chained on their own geometry: video 1 is locked to the sketch at its start only, video 2 to the last
+            # frame of video 1 at its start and to the daytime still at its end. The tilted still of the empty room is never shown.
+            wipe = video_wipe(VIDEO_M, plan, None, N_WIPE, f0=4, f1=76, n_out=0, lock_end=False)
+            furn = video_wipe(VIDEO_M2, wipe[-1], gun, N_FURN, f0=0, f1=-1, n_in=0, n_out=3)
+        else:
+            wipe = wipe_frames(plan, align_ecc(gun, doku), N_WIPE)
+            furn = furniture_frames(align_ecc(gun, doku), gun, N_FURN)
     return [('hold', plan)] + [('wipe', f) for f in wipe] + [('furn', f) for f in furn] + [('light', f) for f in light_frames(gun, aks, N_LIGHT)]
 
 def pw_to(ref, b):

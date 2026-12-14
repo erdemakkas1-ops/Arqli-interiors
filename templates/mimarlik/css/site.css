@@ -457,3 +457,6 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 /* ---------- toast ---------- */
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:70;max-width:min(92vw,30rem);padding:14px 20px;border-radius:999px;background:var(--ink);color:var(--bone);font-size:.92rem;box-shadow:0 10px 40px rgba(0,0,0,.25);transform:translate(-50%,140%);opacity:0;transition:transform .4s var(--ease),opacity .4s;pointer-events:none}
 .toast.on{transform:translate(-50%,0);opacity:1}
+
+/* the four step lines under the film are gone: the film is one continuous take (js/film.js still toggles them, harmlessly) */
+.film .rail{display:none!important}
