@@ -41,16 +41,17 @@ def align_ecc(ref, b):
     return cv2.warpAffine(b, warp, (b.shape[1], b.shape[0]), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
 
 def wipe_frames(a, b, n):
-    h, w = a.shape[:2]; xs = np.linspace(0, 1, w)[None, :].repeat(h, 0)
+    """the sketch develops into the render: a very wide soft front moves left to right, no line, the whole picture breathes with it"""
+    h, w = a.shape[:2]; xs = np.linspace(0, 1, w)[None, :].repeat(h, 0).astype(np.float32)
+    soft = .38
     out = []
     for i in range(1, n + 1):
-        p = smooth(0, 1, i / n); edge = p * 1.04 - .02; soft = .02
-        m = (xs < edge).astype(np.float32); m = cv2.GaussianBlur(m, (0, 0), 3)
-        f = mix(a, b, m)
-        # warm line at the seam
-        line = np.exp(-((xs - edge) * w / 5.0) ** 2) * (0 < p < 1)
-        f = f + line[..., None] * np.array([90, 55, 20], np.float32)
-        out.append(np.clip(f, 0, 255))
+        p = smooth(0, 1, i / n)
+        edge = -soft + p * (1 + 2 * soft)
+        m = 1 - smooth(edge - soft, edge + soft, xs)
+        m = np.maximum(m * .85, smooth(.15, 1.0, np.float32(p)) * .6 + m * .4)
+        m = np.clip(m, 0, 1) * smooth(0, .08, np.float32(p) + 1e-3) if False else np.clip(m, 0, 1)
+        out.append(mix(a, b, m))
     return out
 
 def furniture_time_map(a, b):
@@ -63,12 +64,12 @@ def furniture_time_map(a, b):
     keep = [i + 1 for i, s in enumerate(sizes) if s > 600]
     cy = {k: ndi.center_of_mass(m, lab, k)[0] for k in keep}
     order = sorted(keep, key=lambda k: -cy[k])             # lowest in the picture first
-    start = {k: .62 * i / max(1, len(order) - 1) for i, k in enumerate(order)}
+    start = {k: .22 * i / max(1, len(order) - 1) for i, k in enumerate(order)}
     dist, (iy, ix) = ndi.distance_transform_edt(~np.isin(lab, keep), return_indices=True)
     nearest = lab[iy, ix]
     tau = np.zeros(a.shape[:2], np.float32)
     for k in keep: tau[nearest == k] = start[k]
-    return cv2.GaussianBlur(tau, (0, 0), 2.5), .34
+    return cv2.GaussianBlur(tau, (0, 0), 2.5), .70
 
 def furniture_frames(a, b, n):
     tau, dur = furniture_time_map(a, b)
@@ -77,6 +78,7 @@ def furniture_frames(a, b, n):
     for i in range(1, n + 1):
         p = i / n
         w = smooth(tau, tau + dur, np.float32(p))
+        w = w * w * (3 - 2 * w)
         # places that barely differ do not care; places that differ follow their object's time
         out.append(mix(a, b, w))
     return out
