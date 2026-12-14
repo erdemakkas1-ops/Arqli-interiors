@@ -16,7 +16,8 @@ from scipy import ndimage as ndi
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 FILM = os.path.join(ROOT, 'img', 'film')
 OUT = os.path.join(FILM, 'seq')
-N_WIPE, N_FURN, N_LIGHT = 18, 30, 22
+N_WIPE, N_FURN, N_LIGHT = 52, 30, 22
+VIDEO_D = os.path.join(ROOT, 'tools', 'src', 'plan-doku-d.mp4')   # plan -> doku, generated video (desktop); optional
 
 def load(n): return np.asarray(Image.open(os.path.join(FILM, n + '.webp')).convert('RGB'), np.float32)
 def smooth(a, b, v):
@@ -39,6 +40,37 @@ def align_ecc(ref, b):
     for sigma in (6, 3, 1.2):  # coarse to fine
         _, warp = cv2.findTransformECC(cv2.GaussianBlur(g(ref), (0, 0), sigma), cv2.GaussianBlur(g(b), (0, 0), sigma), warp, cv2.MOTION_AFFINE, (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 400, 1e-7), None, 5)
     return cv2.warpAffine(b, warp, (b.shape[1], b.shape[0]), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+
+def ecc_warp(ref, b):
+    """affine map (2x3) that puts b onto ref, fitted on edges"""
+    def g(x):
+        y = cv2.GaussianBlur(cv2.cvtColor(x.astype(np.uint8), cv2.COLOR_RGB2GRAY), (0, 0), 1.2).astype(np.float32)
+        return np.hypot(cv2.Sobel(y, cv2.CV_32F, 1, 0), cv2.Sobel(y, cv2.CV_32F, 0, 1))
+    warp = np.eye(2, 3, dtype=np.float32)
+    for sigma in (8, 4, 2, 1.2):
+        _, warp = cv2.findTransformECC(cv2.GaussianBlur(g(ref), (0, 0), sigma), cv2.GaussianBlur(g(b), (0, 0), sigma), warp, cv2.MOTION_AFFINE, (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 600, 1e-7), None, 5)
+    return warp
+
+def video_wipe(path, plan, doku, n, f0=10, f1=100, n_in=3, n_out=5):
+    """plan -> doku from a generated video: frames f0..f1 are resampled, locked to the plan at the start and to the doku
+    frame at the end (the warp is interpolated), and faded in/out over a few frames so the junctions do not pop"""
+    cap = cv2.VideoCapture(path); fr = []
+    while True:
+        ok, im = cap.read()
+        if not ok: break
+        fr.append(cv2.resize(cv2.cvtColor(im, cv2.COLOR_BGR2RGB), (plan.shape[1], plan.shape[0]), interpolation=cv2.INTER_AREA).astype(np.float32))
+    n_vid = n - n_in - n_out
+    idx = np.linspace(f0, min(f1, len(fr) - 1), n_vid).round().astype(int)
+    w0, w1 = ecc_warp(plan, fr[idx[0]]), ecc_warp(doku, fr[idx[-1]])
+    vid = []
+    for k, i in enumerate(idx):
+        t = k / max(1, n_vid - 1); W = w0 * (1 - t) + w1 * t
+        vid.append(cv2.warpAffine(fr[i], W, (plan.shape[1], plan.shape[0]), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE))
+    out = [mix(plan, vid[0], np.full(plan.shape[:2], smooth(0, 1, j / n_in), np.float32)) for j in range(1, n_in + 1)] if False else \
+          [plan * (1 - j / (n_in + 1)) + vid[0] * (j / (n_in + 1)) for j in range(1, n_in + 1)]
+    out += vid
+    out += [vid[-1] * (1 - j / (n_out + 1)) + doku * (j / (n_out + 1)) for j in range(1, n_out + 1)]
+    return out
 
 def wipe_frames(a, b, n):
     """the sketch develops into the render: a very wide soft front moves left to right, no line, the whole picture breathes with it"""
@@ -103,7 +135,8 @@ def build(prefix, names):
         doku, gun, aks = align(plan, doku), align(plan, gun), align(plan, aks)
     else:
         doku, aks = align_ecc(gun, doku), align_ecc(gun, aks)
-    seq = [('hold', plan)] + [('wipe', f) for f in wipe_frames(plan, doku, N_WIPE)] + \
+    wipe = video_wipe(VIDEO_D, plan, doku, N_WIPE) if prefix == 'd' and os.path.exists(VIDEO_D) else wipe_frames(plan, doku, N_WIPE)
+    seq = [('hold', plan)] + [('wipe', f) for f in wipe] + \
           [('furn', f) for f in furniture_frames(doku, gun, N_FURN)] + [('light', f) for f in light_frames(gun, aks, N_LIGHT)]
     return seq
 

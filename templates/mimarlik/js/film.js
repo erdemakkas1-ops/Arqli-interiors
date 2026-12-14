@@ -1,5 +1,5 @@
 // Template: the scroll film. Four Gemini frames of one living room from one camera (img/film/; *-m are
-// the 9:16 versions for tall screens) and 71 baked in-between frames (img/film/seq/, made by
+// the 9:16 versions for tall screens) and 105 baked in-between frames (img/film/seq/, made by
 // tools/film_frames.py), scrubbed over film seconds 0–12:
 //   0–2.4     Plan      the architect's sketch
 //   2.4–3.9   → Doku    colour wipes in from left to right behind a warm line: the finished surfaces
@@ -13,9 +13,9 @@
   if (!document.documentElement.classList.contains('live-film')) return;
   const $ = (s, r = film) => r.querySelector(s), $$ = (s, r = film) => [...r.querySelectorAll(s)];
   const T_END = 12;
-  // ---- baked sequence: film second -> frame position (0 … FRAMES-1); idx 0 plan, 1–18 wipe, 19–48 furniture, 49–70 light
-  const FRAMES = 71, canvas = $('#fr-canvas'), ctx = canvas && canvas.getContext('2d');
-  const KEYS = [[0, 0], [2.4, 0], [3.9, 18], [5.2, 18], [6.8, 48], [8.2, 48], [9.9, 70], [12, 70]];
+  // ---- baked sequence: film second -> frame position (0 … FRAMES-1); idx 0 plan, 1–52 plan→doku (generated video on desktop, computed morph on mobile), 53–82 furniture, 83–104 light
+  const FRAMES = 105, canvas = $('#fr-canvas'), ctx = canvas && canvas.getContext('2d');
+  const KEYS = [[0, 0], [2.4, 0], [3.9, 52], [5.2, 52], [6.8, 82], [8.2, 82], [9.9, 104], [12, 104]];
   const seqPos = t => { for (let i = 1; i < KEYS.length; i++) if (t <= KEYS[i][0]) { const [t0, f0] = KEYS[i - 1], [t1, f1] = KEYS[i]; return f0 + (f1 - f0) * (t1 > t0 ? (t - t0) / (t1 - t0) : 0); } return FRAMES - 1; };
   const sets = { d: [], m: [] };
   let seqOn = false, drawn = '';
