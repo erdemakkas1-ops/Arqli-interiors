@@ -42,13 +42,13 @@ def align_ecc(ref, b):
     return cv2.warpAffine(b, warp, (b.shape[1], b.shape[0]), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
 
 def ecc_warp(ref, b):
-    """affine map (2x3) that puts b onto ref, fitted on edges"""
+    """perspective map (3x3) that puts b onto ref, fitted on edges. A plain affine map shears the room, which looked crooked"""
     def g(x):
         y = cv2.GaussianBlur(cv2.cvtColor(x.astype(np.uint8), cv2.COLOR_RGB2GRAY), (0, 0), 1.2).astype(np.float32)
         return np.hypot(cv2.Sobel(y, cv2.CV_32F, 1, 0), cv2.Sobel(y, cv2.CV_32F, 0, 1))
-    warp = np.eye(2, 3, dtype=np.float32)
+    warp = np.eye(3, dtype=np.float32)
     for sigma in (8, 4, 2, 1.2):
-        _, warp = cv2.findTransformECC(cv2.GaussianBlur(g(ref), (0, 0), sigma), cv2.GaussianBlur(g(b), (0, 0), sigma), warp, cv2.MOTION_AFFINE, (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 600, 1e-7), None, 5)
+        _, warp = cv2.findTransformECC(cv2.GaussianBlur(g(ref), (0, 0), sigma), cv2.GaussianBlur(g(b), (0, 0), sigma), warp, cv2.MOTION_HOMOGRAPHY, (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 600, 1e-7), None, 5)
     return warp
 
 def video_wipe(path, plan, doku, n, f0=10, f1=100, n_in=3, n_out=5):
@@ -65,7 +65,7 @@ def video_wipe(path, plan, doku, n, f0=10, f1=100, n_in=3, n_out=5):
     vid = []
     for k, i in enumerate(idx):
         t = k / max(1, n_vid - 1); W = w0 * (1 - t) + w1 * t
-        vid.append(cv2.warpAffine(fr[i], W, (plan.shape[1], plan.shape[0]), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE))
+        vid.append(cv2.warpPerspective(fr[i], W, (plan.shape[1], plan.shape[0]), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE))
     out = [mix(plan, vid[0], np.full(plan.shape[:2], smooth(0, 1, j / n_in), np.float32)) for j in range(1, n_in + 1)] if False else \
           [plan * (1 - j / (n_in + 1)) + vid[0] * (j / (n_in + 1)) for j in range(1, n_in + 1)]
     out += vid
