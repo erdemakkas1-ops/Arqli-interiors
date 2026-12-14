@@ -97,8 +97,11 @@ p{text-wrap:pretty}
 .live-film .film{height:calc(100vh * 6.2);height:calc(100svh * 6.2)}
 .live-film .film .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .frames{position:absolute;inset:0;transform-origin:50% 55%;will-change:transform}
-.fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 50%}
-@media (max-aspect-ratio:4/5){.fr img{object-position:50% 50%}}
+.fr img,.fr-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 50%}
+.fr-canvas{display:none}
+.live-film.seq .film .fr-canvas{display:block}
+.live-film.seq .film .fr,.live-film.seq .film .seam{display:none}
+@media (max-aspect-ratio:4/5){.fr img,.fr-canvas{object-position:50% 50%}}
 .fr-1,.fr-2,.fr-3,.seam{display:none}
 .live-film .film .fr-1,.live-film .film .fr-2,.live-film .film .fr-3,.live-film .film .seam{display:block}
 .live-film .film .fr-2 img{clip-path:inset(0 100% 0 0)}

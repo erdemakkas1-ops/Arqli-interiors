@@ -23,3 +23,8 @@ Her klasör tek başına yayınlanabilir statik site (`tadilat/` hariç build ge
 1. Marka adı, logo (`#mark` / `favicon.svg`), telefon, WhatsApp (`js/site.js` / `js/plan.js` / `js/configurator.js` içindeki numara), e-posta.
 2. `<meta>` açıklamaları, canonical/og:image (`og.jpg` bilerek eklenmedi).
 3. Örnek görselleri müşterinin işleriyle değiştirin.
+
+## Mimarlık: pürüzsüz film
+`mimarlik/` açılış filmi dört foto yerine 71 karelik bir diziyi oynatır (`img/film/seq/`). Kareler dört anahtar karenin arasından
+`python3 mimarlik/tools/film_frames.py` ile üretilir: eskiz→doku silmesi, mobilyaların nesne nesne belirmesi (zeminden yukarı),
+ışıkların sırayla yanması. Bu hesaplanmış bir geçiştir; gerçek kamera hareketi için Higgsfield gibi bir video modeliyle ara videolar üretilip kare dizisine çevrilebilir.
