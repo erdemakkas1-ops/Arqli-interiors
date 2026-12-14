@@ -172,7 +172,7 @@ if __name__ == '__main__':
         names = []
         for i, (kind, f) in enumerate(seq):
             name = f'{prefix}-{i:02d}.webp'
-            Image.fromarray(f.astype(np.uint8)).save(os.path.join(OUT, name), quality=72, method=6)
+            Image.fromarray(np.clip(f, 0, 255).astype(np.uint8)).save(os.path.join(OUT, name), quality=72, method=6)
             names.append(name)
         manifest[prefix] = names
     json.dump(manifest, open(os.path.join(OUT, 'manifest.json'), 'w'))
