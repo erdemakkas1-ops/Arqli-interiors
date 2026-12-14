@@ -62,10 +62,19 @@ def video_wipe(path, plan, doku, n, f0=10, f1=100, n_in=3, n_out=5):
     n_vid = n - n_in - n_out
     idx = np.linspace(f0, min(f1, len(fr) - 1), n_vid).round().astype(int)
     w0, w1 = ecc_warp(plan, fr[idx[0]]), ecc_warp(doku, fr[idx[-1]])
+    pw = lambda im, W: cv2.warpPerspective(im, W, (plan.shape[1], plan.shape[0]), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+    # the perspective map cannot bend a bookcase that the video drew a little differently, so the leftover is taken out with a dense flow:
+    # exactly the plan's geometry at the start, exactly the doku frame's at the end, a gradual change in between
+    gray = lambda x: cv2.GaussianBlur(cv2.cvtColor(x.astype(np.uint8), cv2.COLOR_RGB2GRAY), (0, 0), 1.0)
+    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+    fl0 = dis.calc(gray(plan), gray(pw(fr[idx[0]], w0)), None)
+    fl1 = dis.calc(gray(doku), gray(pw(fr[idx[-1]], w1)), None)
+    h, w = plan.shape[:2]; gx, gy = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
     vid = []
     for k, i in enumerate(idx):
         t = k / max(1, n_vid - 1); W = w0 * (1 - t) + w1 * t
-        vid.append(cv2.warpPerspective(fr[i], W, (plan.shape[1], plan.shape[0]), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE))
+        f = fl0 * (1 - t) + fl1 * t
+        vid.append(cv2.remap(pw(fr[i], W), gx + f[..., 0], gy + f[..., 1], cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE))
     out = [mix(plan, vid[0], np.full(plan.shape[:2], smooth(0, 1, j / n_in), np.float32)) for j in range(1, n_in + 1)] if False else \
           [plan * (1 - j / (n_in + 1)) + vid[0] * (j / (n_in + 1)) for j in range(1, n_in + 1)]
     out += vid
