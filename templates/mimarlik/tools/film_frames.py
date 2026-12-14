@@ -17,6 +17,8 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 FILM = os.path.join(ROOT, 'img', 'film')
 OUT = os.path.join(FILM, 'seq')
 N_WIPE, N_FURN, N_LIGHT = 52, 30, 22
+VIDEO_M = os.path.join(ROOT, 'tools', 'src', 'plan-doku-m.mp4')   # same, 9:16 (mobile)
+VIDEO_M2 = os.path.join(ROOT, 'tools', 'src', 'doku-gunduz-m.mp4')  # doku -> gunduz (furniture), 9:16; optional
 VIDEO_D = os.path.join(ROOT, 'tools', 'src', 'plan-doku-d.mp4')   # plan -> doku, generated video (desktop); optional
 
 def load(n): return np.asarray(Image.open(os.path.join(FILM, n + '.webp')).convert('RGB'), np.float32)
@@ -60,7 +62,7 @@ def video_wipe(path, plan, doku, n, f0=10, f1=100, n_in=3, n_out=5):
         if not ok: break
         fr.append(cv2.resize(cv2.cvtColor(im, cv2.COLOR_BGR2RGB), (plan.shape[1], plan.shape[0]), interpolation=cv2.INTER_AREA).astype(np.float32))
     n_vid = n - n_in - n_out
-    idx = np.linspace(f0, min(f1, len(fr) - 1), n_vid).round().astype(int)
+    idx = np.linspace(f0, (len(fr) - 1) if f1 < 0 else min(f1, len(fr) - 1), n_vid).round().astype(int)
     w0, w1 = ecc_warp(plan, fr[idx[0]]), ecc_warp(doku, fr[idx[-1]])
     pw = lambda im, W: cv2.warpPerspective(im, W, (plan.shape[1], plan.shape[0]), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
     # the perspective map cannot bend a bookcase that the video drew a little differently, so the leftover is taken out with a dense flow:
@@ -142,12 +144,19 @@ def build(prefix, names):
     plan, doku, gun, aks = [load(n + suffix) for n, suffix in names]
     if prefix == 'd':
         doku, gun, aks = align(plan, doku), align(plan, gun), align(plan, aks)
+        wipe = video_wipe(VIDEO_D, plan, doku, N_WIPE) if os.path.exists(VIDEO_D) else wipe_frames(plan, doku, N_WIPE)
+        furn = furniture_frames(doku, gun, N_FURN)
     else:
-        doku, aks = align_ecc(gun, doku), align_ecc(gun, aks)
-    wipe = video_wipe(VIDEO_D, plan, doku, N_WIPE) if prefix == 'd' and os.path.exists(VIDEO_D) else wipe_frames(plan, doku, N_WIPE)
-    seq = [('hold', plan)] + [('wipe', f) for f in wipe] + \
-          [('furn', f) for f in furniture_frames(doku, gun, N_FURN)] + [('light', f) for f in light_frames(gun, aks, N_LIGHT)]
-    return seq
+        # the 9:16 stills were generated one by one and are not the same camera: no warping them onto each other (it shears the room).
+        # Where a generated video exists the camera change is part of the video, and its ends are locked to the stills.
+        aks = pw_to(gun, aks)
+        wipe = video_wipe(VIDEO_M, plan, doku, N_WIPE, f0=4, f1=76) if os.path.exists(VIDEO_M) else wipe_frames(plan, align_ecc(gun, doku), N_WIPE)
+        furn = video_wipe(VIDEO_M2, doku, gun, N_FURN, f0=0, f1=-1, n_in=2, n_out=3) if os.path.exists(VIDEO_M2) else furniture_frames(align_ecc(gun, doku), gun, N_FURN)
+    return [('hold', plan)] + [('wipe', f) for f in wipe] + [('furn', f) for f in furn] + [('light', f) for f in light_frames(gun, aks, N_LIGHT)]
+
+def pw_to(ref, b):
+    """perspective-lock b onto ref (small differences only)"""
+    return cv2.warpPerspective(b, ecc_warp(ref, b), (b.shape[1], b.shape[0]), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
